@@ -1,7 +1,4 @@
 class Recipe{
-    static localStorageRecipeListKey = "WADD-RecipeSystem_RecipeList";
-    static sessionStorageOpenRecipe = "WADD-RecipeSystem_OpenRecipe";
-
     name;
     desc;
     servings;

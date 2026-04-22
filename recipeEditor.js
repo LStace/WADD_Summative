@@ -4,7 +4,11 @@ document.getElementById("recipe-form").addEventListener("submit", onRecipeSubmit
 //ingredientsList = document.getElementById();
 stepsList = document.getElementById("steps-input-list");
 
-addRecipeStep();
+let thisRecipe = sessionStorage.getItem(SessionStorage_RecipeKey);
+
+if (thisRecipe == null){
+    addRecipeStep();
+}
 
 /**
  * Add a step field to the recipe input form. 
@@ -52,30 +56,99 @@ function deleteRecipeStep(event){
     //event.srcElement.parentElement.remove();
 }
 
-function onRecipeSubmit(event){
+async function onRecipeSubmit(event){
     event.preventDefault();
-    let recipeList = localStorage.getItem(Recipe.localStorageRecipeListKey);
+    let thisRecipe = compileRecipe();
+    addRecipe(thisRecipe);
 
-    if (recipeList === null){
-        recipeList = new Array();
-    }
+    console.log(thisRecipe);
+}
 
-    let submittedForm = event.target;
-
-    let recipeTitle = submittedForm.getElementById("recipe-name-input").value;
-    let recipeDesc = submittedForm.getElementById("description-input").value;
-    let recipeServes = submittedForm.getElementById("servings-input").value;
+function compileRecipe(){
+    let recipeTitle = document.getElementById("recipe-name-input").value;
+    let recipeDesc = document.getElementById("description-input").value;
+    let recipeServes = document.getElementById("servings-input").value;
     let recipeIngredients = new Array();
     let recipeSteps = new Array();
 
-    for (let step of submittedForm.getElementsByClassName("step-input")){
+    for (let step of document.getElementsByClassName("step-input")){
         console.log(step.value);
         recipeSteps.push(step.value);
     }
 
-    let thisRecipe = new Recipe(recipeTitle, recipeDesc, recipeServes, [new Ingredient("test", "test", 2)], recipeSteps);
+    return new Recipe(recipeTitle, recipeDesc, recipeServes, [new Ingredient("test", "test", 2)], recipeSteps);
+}
 
-    console.log(thisRecipe);
+async function addRecipe(recipe){
+    try{
+        const recipeID = await createRecipeID();
 
-    console.log(event);
+        const requestBody = {
+            action: "add",
+            data: {
+                RecipeID: recipeID,
+                Recipe: JSON.stringify(recipe)
+            }
+        }
+
+        const response = await fetch(`${DB_URL}?table=Recipes`, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(requestBody)
+        });
+
+        console.log(response);
+
+    } catch(error){
+        console.log(error);
+    }
+}
+
+async function createRecipeID(){
+    try{
+        const response = await fetch(`${DB_URL}?table=Metadata`)
+        console.log(response);
+        let data = await response.json();
+        data = await JSON.parse(data.data)
+
+        let currID = 0;
+        console.log(data);
+        for(let row of data){
+            if (row.Field == "IdCount"){
+                currID = row.Data + 1;
+                break;
+            }
+        }
+
+        updateRecipeID(currID);
+        return currID;
+    } catch(error){
+        console.log(error)
+    }
+}
+
+async function updateRecipeID(newCount){
+    try {
+        const updateIDRequestBody = {
+            action: "update",
+            data: {
+                select: {
+                    Field: "IdCount"
+                },
+                update: {
+                    Data: newCount
+                }
+            }
+        }
+
+        const response = await fetch(`${DB_URL}?table=Metadata`, {
+            method: "POST",
+            headers: {"Content-Type": "text/plain;charset=utf-8"},
+            body: JSON.stringify(updateIDRequestBody)
+        })
+
+        console.log(response);
+    } catch(error){
+        console.log(error);
+    }
 }

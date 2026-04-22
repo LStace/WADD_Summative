@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <link href="styles.css" rel="stylesheet">
+        <meta charset="utf-8">
+        <title>Recipe Editor</title>
+    </head>
+    <body>
+        <main>
+            <form id="recipe-form">
+                <label for="recipe-name-input" id="recipe-name-input-lbl">Recipe Title: </label>
+                <input id="recipe-name-input" name="recipe-name-input" type="text">
+
+                <label for="description-input" id="description-input-lbl">Description: </label>
+                <textarea id="description-input" name="description-input"></textarea>
+
+                <label for="servings-input" id="servings-input-lbl">Servings: </label>
+                <input id="servings-input" type="number">
+
+                <fieldset id="ingredients-input">
+                    <legend>Ingredients</legend>
+                    <button type="button">Add</button>
+                </fieldset>
+
+                <fieldset id="steps-input">
+                    <legend>Steps</legend>
+                    <ol id="steps-input-list">
+                    </ol>
+                    <button id="add-step-bttn" type="button">Add</button>
+                </fieldset>
+
+                <button type="submit" id="submit-bttn">Save</button>
+            </form>
+        </main>
+        <script src="recipe-class.js"></script>
+        <script src="recipeEditor.js"></script>
+    </body>
+</html>

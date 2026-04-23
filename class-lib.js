@@ -1,4 +1,4 @@
-class Recipe{
+export class Recipe{
     name;
     desc;
     servings;
@@ -22,7 +22,7 @@ class Recipe{
     }
 }
 
-class Ingredient{
+export class Ingredient{
     name;
     unit;
     quantity;

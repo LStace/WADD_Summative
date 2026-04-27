@@ -29,6 +29,7 @@ let stepsList = document.getElementById("steps-input-list");
 
 let isNewRecipe;
 let storedRecipe;
+let recipeID;
 
 initialiseRecipe();
 
@@ -37,6 +38,7 @@ async function initialiseRecipe(){
     if (thisRecipe !== null){
         storedRecipe = thisRecipe;
         isNewRecipe = false
+        recipeID = thisRecipe.RecipeID;
         console.log(thisRecipe)
         loadRecipe(thisRecipe.Recipe);
     }
@@ -186,6 +188,8 @@ async function onRecipeSubmit(event){
     else{
         await updateRecipe(thisRecipe);
     }
+
+    window.location.href = `/recipe.html?RecipeID=${recipeID}`;
 }
 
 /**
@@ -217,7 +221,7 @@ function compileRecipe(){
  * @param {Recipe} recipe 
  */
 async function addRecipe(recipe){
-    const recipeID = await createRecipeID();
+    recipeID = await createRecipeID();
     await updateRecipeID(recipeID);
 
     const newData = {

@@ -92,11 +92,12 @@ export function setRecipeInSessionStorage(recipeID, recipe){
 
 export async function getRecipeFromURL(tabURL){
     const RECIPE_ID = parseInt( new URLSearchParams(tabURL).get("RecipeID"));
-    if (RECIPE_ID === null){
+    console.log(isNaN(RECIPE_ID));
+    if (RECIPE_ID === null || isNaN(RECIPE_ID)){
         return null;
     }
 
-    let sessionRecipe = getRecipeFromSessionStorage();
+    const sessionRecipe = getRecipeFromSessionStorage();
     
     if (sessionRecipe === null || sessionRecipe.RecipeID !== RECIPE_ID){
         let recipeData = await getData("Recipes");
@@ -104,9 +105,10 @@ export async function getRecipeFromURL(tabURL){
 
         for (const recipe of recipeData){
             console.log(recipe.RecipeID);
-            if (recipe.RecipeID === recipeID){
-                let thisRecipe = JSON.parse(recipe.Recipe);
-                setRecipeInSessionStorage(RECIPE_ID, thisRecipe);
+            if (recipe.RecipeID === RECIPE_ID){
+                let thisRecipe = recipe;
+                thisRecipe.Recipe = JSON.parse(thisRecipe.Recipe);
+                setRecipeInSessionStorage(RECIPE_ID, thisRecipe.Recipe);
                 return thisRecipe;
             }
         }
@@ -114,6 +116,6 @@ export async function getRecipeFromURL(tabURL){
         return null;
     }
     else {
-        return sessionRecipe.Recipe;
+        return sessionRecipe;
     }
 }

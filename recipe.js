@@ -1,6 +1,11 @@
 import { Recipe, Ingredient } from "./class-lib.js";
 import { getData, getRecipeFromSessionStorage, getRecipeFromURL, SessionStorage_RecipeKey, setRecipeInSessionStorage } from "./utils.js";
 
+let editLink = document.getElementById("edit-link");
+editLink.href = `/recipeEditor.html${window.location.search}`
+
+console.log(window.location.search);
+
 tryloadRecipe();
 
 /**
@@ -10,7 +15,7 @@ tryloadRecipe();
 async function tryloadRecipe(){
     const recipeToDisplay = await getRecipeFromURL(window.location.search);
     if (recipeToDisplay !== null){
-        displayRecipe(recipeToDisplay);
+        displayRecipe(recipeToDisplay.Recipe);
     }
 
     // TODO: Replace this if block with eror message
@@ -31,7 +36,7 @@ function displayRecipe(thisRecipe){
     let ingredientList = document.getElementById("ingredients-list");
 
     for (let i of thisRecipe.ingredients){
-        ingredientList.innerHTML = `<li>${i.quantity} ${i.unit} ${i.name}</li>`;
+        ingredientList.innerHTML += `<li>${i.quantity} ${i.unit} ${i.name}</li>`;
     }
 
     let stepList = document.getElementById("steps-list");

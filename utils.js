@@ -64,3 +64,56 @@ export async function updateData(table, dataToSelect, updatedData){
         console.log(error);
     }
 }
+
+/**
+ * Gets an object describing a recipe and its ID from sessionStorage
+ * @returns {object}
+ */
+export function getRecipeFromSessionStorage(){
+    const storedRecipe = JSON.parse(sessionStorage.getItem(SessionStorage_RecipeKey));
+    if (storedRecipe !== null){
+        //storedRecipe.recipe = JSON.parse(storedRecipe);
+    }
+    return storedRecipe;
+}
+
+/**
+ * Stores the currently accessed recipe in sessionStorage
+ * @param {number} recipeID 
+ * @param {Recipe} recipe 
+ */
+export function setRecipeInSessionStorage(recipeID, recipe){
+    const recipeToStore = {
+        RecipeID: recipeID,
+        Recipe: recipe
+    }
+    sessionStorage.setItem(SessionStorage_RecipeKey, JSON.stringify(recipeToStore));
+}
+
+export async function getRecipeFromURL(tabURL){
+    const RECIPE_ID = parseInt( new URLSearchParams(tabURL).get("RecipeID"));
+    if (RECIPE_ID === null){
+        return null;
+    }
+
+    let sessionRecipe = getRecipeFromSessionStorage();
+    
+    if (sessionRecipe === null || sessionRecipe.RecipeID !== RECIPE_ID){
+        let recipeData = await getData("Recipes");
+        console.log(recipeData);
+
+        for (const recipe of recipeData){
+            console.log(recipe.RecipeID);
+            if (recipe.RecipeID === recipeID){
+                let thisRecipe = JSON.parse(recipe.Recipe);
+                setRecipeInSessionStorage(RECIPE_ID, thisRecipe);
+                return thisRecipe;
+            }
+        }
+
+        return null;
+    }
+    else {
+        return sessionRecipe.Recipe;
+    }
+}

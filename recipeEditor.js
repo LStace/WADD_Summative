@@ -1,4 +1,4 @@
-import { SessionStorage_RecipeKey, getData, addData, updateData } from "./utils.js";
+import { getData, addData, updateData, setRecipeInSessionStorage, getRecipeFromSessionStorage } from "./utils.js";
 import { Recipe, Ingredient } from "./class-lib.js";
 
 document.getElementById("add-step-bttn").addEventListener("click", addRecipeStep);
@@ -6,17 +6,23 @@ document.getElementById("recipe-form").addEventListener("submit", onRecipeSubmit
 
 let stepsList = document.getElementById("steps-input-list");
 
-let storedRecipe = sessionStorage.getItem(SessionStorage_RecipeKey)
-const isNewRecipe = storedRecipe == null
+let isNewRecipe;
 
-console.log(isNewRecipe);
+const RECIPE_ID = parseInt( new URLSearchParams(window.location.search).get("RecipeID"));
+if (RECIPE_ID !== null){
+    let storedRecipe = getRecipeFromSessionStorage();
+    isNewRecipe = false;
+}
+else{
+    isNewRecipe = true;
+}
+
+const isNewRecipe = storedRecipe === null;
 
 if (isNewRecipe){
     addRecipeStep();
 }
 else {
-    storedRecipe = JSON.parse(storedRecipe);
-    storedRecipe.Recipe = JSON.parse(storedRecipe.Recipe);
     loadRecipe(storedRecipe.Recipe);
 }
 
@@ -25,6 +31,7 @@ else {
  * @param {Recipe} recipe - The recipe to be displayed on the form
  */
 function loadRecipe(recipe){
+    console.log(recipe);
     document.getElementById("recipe-name-input").value = recipe.name;
     document.getElementById("description-input").value = recipe.desc;
     document.getElementById("servings-input").value = recipe.servings;
@@ -51,6 +58,7 @@ function addRecipeStep(){
     newStepInputField.id = `step-${thisStepNum}-input`;
     newStepInputField.name = `step-${thisStepNum}-input`;
     newStepInputField.className = "step-input"
+    newStepInputField.required = true;
 
     let newStepDeleteBttn = document.createElement("button");
     newStepDeleteBttn.type = "button";
@@ -129,6 +137,7 @@ function compileRecipe(){
  */
 async function addRecipe(recipe){
     const recipeID = await createRecipeID();
+    await updateRecipeID(recipeID);
 
     const newData = {
         RecipeID: recipeID,
@@ -137,7 +146,8 @@ async function addRecipe(recipe){
 
     await addData("Recipes", newData);
 
-    sessionStorage.setItem(SessionStorage_RecipeKey, JSON.stringify(newData))
+    //sessionStorage.setItem(SessionStorage_RecipeKey, JSON.stringify(newData))
+    setRecipeInSessionStorage(recipeID, recipe);
 }
 
 /**
@@ -151,10 +161,12 @@ async function updateRecipe(recipe) {
 
     await updateData("Recipes", dataToSelect, dataToUpdateWith);
 
-    sessionStorage.setItem(SessionStorage_RecipeKey, JSON.stringify({
+    setRecipeInSessionStorage(storedRecipe.RecipeID, recipe);
+
+    /*sessionStorage.setItem(SessionStorage_RecipeKey, JSON.stringify({
         RecipeID: storedRecipe.RecipeID,
         Recipe: JSON.stringify(recipe)
-    }))
+    }))*/
 }
 
 /**
@@ -173,7 +185,6 @@ async function createRecipeID(){
         }
     }
 
-    updateRecipeID(currID);
     return currID;
 }
 

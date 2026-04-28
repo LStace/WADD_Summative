@@ -16,23 +16,30 @@
             </nav>
         </header>
         <main>
-            <h1 id="recipe-title">Recipe</h1>
-            <a id="edit-link">Edit</a>
-            <p id="recipe-description">Description</p>
-            <p id="recipe-servings">Servings</p>
-            <section id="ingredients">
-                <h2>Ingredients</h2>
-                <ul id="ingredients-list">
+            <article id="recipe">
+                <h1 id="recipe-title">Recipe</h1>
+                <a id="edit-link">Edit</a>
+                <p id="recipe-description">Description</p>
+                <p id="recipe-servings">Servings</p>
+                <section id="ingredients">
+                    <h2>Ingredients</h2>
+                    <ul id="ingredients-list">
+                    </ul>
+                </section>
+                <section id="steps">
+                    <h2>Steps</h2>
+                    <ol id="steps-list">
 
-                </ul>
-            </section>
-            <section id="steps">
-                <h2>Steps</h2>
-                <ol id="steps-list">
-
-                </ol>
-            </section>
+                    </ol>
+                </section>
+            </article>
+            <div id="loading-container">
+                <p>Loading...</p>
+            </div>
+            <div id="error-container">
+                <p>Sorry an error has occurred</p>
+            </div>
         </main>
-        <script src="recipe.js" type="module"></script>
+        <script src="display_recipe.js" type="module"></script>
     </body>
 </html>

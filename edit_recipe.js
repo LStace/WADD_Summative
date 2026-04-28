@@ -1,6 +1,7 @@
-import { getData, addData, updateData, setRecipeInSessionStorage, getRecipeFromSessionStorage, getRecipeFromURL } from "./utils.js";
+import { getData, addData, updateData, setRecipeInSessionStorage, getRecipeFromSessionStorage, getRecipeFromURL, displayError } from "./utils.js";
 import { Recipe, Ingredient } from "./class-lib.js";
 
+// Fields present for the ingredients section of the form
 const ingredientFields = [
     {
         name: "Ingredient",
@@ -19,35 +20,60 @@ const ingredientFields = [
     }
 ];
 
-
+// Add event listeners
 document.getElementById("add-ingredient-bttn").addEventListener("click", addIngredient);
 document.getElementById("add-step-bttn").addEventListener("click", addRecipeStep);
 document.getElementById("recipe-form").addEventListener("submit", onRecipeSubmit);
 
-let ingredientList = document.getElementById("ingredients-input-list");
-let stepsList = document.getElementById("steps-input-list");
+// Get document elements
+const ingredientList = document.getElementById("ingredients-input-list");
+const stepsList = document.getElementById("steps-input-list");
+const recipeForm = document.getElementById("recipe-form");
+const loadingContainer = document.getElementById("loading-container");
+const errorContainer = document.getElementById("error-container");
 
+// Global value containers
 let isNewRecipe;
 let storedRecipe;
 let recipeID;
 
+recipeForm.hidden = true;
+errorContainer.hidden = true;
+loadingContainer.hidden = false;
+
 initialiseRecipe();
 
+/**
+ * Checks if the user is editing an existing recipe or creating a new recipe
+ */
 async function initialiseRecipe(){
-    let thisRecipe = await getRecipeFromURL(window.location.search);
-    if (thisRecipe !== null){
-        storedRecipe = thisRecipe;
-        isNewRecipe = false
-        recipeID = thisRecipe.RecipeID;
-        console.log(thisRecipe)
-        loadRecipe(thisRecipe.Recipe);
-    }
+    try{
+        let thisRecipe = await getRecipeFromURL(window.location.search);
+        if (thisRecipe !== null){
+            storedRecipe = thisRecipe;
+            isNewRecipe = false;
+            recipeID = thisRecipe.RecipeID;
+            console.log(thisRecipe);
+            loadRecipe(thisRecipe.Recipe);
+        }
 
-    else{
-        isNewRecipe = true;
-        addIngredient();
-        addRecipeStep();
+        else{
+            isNewRecipe = true;
+            addIngredient();
+            addRecipeStep();
+        }
+
+        recipeForm.hidden = false;
+        loadingContainer.hidden = true;
     }
+    catch (error){
+        displayError(
+            "Sorry, We couldn't fetch your recipe. Check your internet then try again.",
+            errorContainer,
+            [recipeForm, loadingContainer]
+        );
+    }
+    
 }
 
 /**
@@ -174,22 +200,30 @@ function deleteRecipeStep(event){
 async function onRecipeSubmit(event){
     event.preventDefault()
 
-    let myData = await getData("Recipes");
-    myData.forEach(element => {
-        console.log(element);
-    });
-    event.preventDefault();
+    loadingContainer.innerHTML = "<p>Uploading your recipe...</P>"
+    recipeForm.hidden = true;
+    loadingContainer.hidden = false;
+
     let thisRecipe = compileRecipe();
 
-    if (isNewRecipe){
-        await addRecipe(thisRecipe);
-    }
+    try{
+        
+        if (isNewRecipe){
+            await addRecipe(thisRecipe);
+        }
 
-    else{
-        await updateRecipe(thisRecipe);
-    }
+        else{
+            await updateRecipe(thisRecipe);
+        }
 
-    window.location.href = `/recipe.html?RecipeID=${recipeID}`;
+        window.location.href = `/recipe.html?RecipeID=${recipeID}`;
+    } catch (error){
+        displayError(
+            "Sorry, We couldn't upload your recipe. Check your internet then try again.",
+            errorContainer,
+            [recipeForm, loadingContainer]
+        );
+    }
 }
 
 /**

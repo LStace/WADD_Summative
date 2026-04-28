@@ -1,18 +1,36 @@
-import { getData, setRecipeInSessionStorage } from "./utils.js";
+import { displayError, getData, setRecipeInSessionStorage } from "./utils.js";
 
 const recipeContainer = document.getElementById("recipe-container");
+const loadingContainer = document.getElementById("loading-container");
+const errorContainer = document.getElementById("error-container");
+
+recipeContainer.hidden = true;
+loadingContainer.hidden = false;
+errorContainer.hidden = true;
+
 displayRecipes();
 
 /**
  * Displays all the available recipes
  */
 async function displayRecipes(){
-    const recipeList = await getData("Recipes");
-    console.log(recipeList);
-    for (const recipeObj of recipeList){
-        recipeObj.Recipe = JSON.parse(recipeObj.Recipe);
-        createRecipeCard(recipeObj);
+    try{
+        const recipeList = await getData("Recipes");
+        console.log(recipeList);
+        for (const recipeObj of recipeList){
+            recipeObj.Recipe = JSON.parse(recipeObj.Recipe);
+            createRecipeCard(recipeObj);
+        }
+        loadingContainer.hidden = true;
+        recipeContainer.hidden = false;
+    } catch(error){
+        displayError(
+            "Sorry, We couldn't fetch your recipes. Check your internet then try again.",
+            errorContainer,
+            [recipeContainer, loadingContainer]
+        );
     }
+    
 }
 
 /**

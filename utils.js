@@ -119,3 +119,18 @@ export async function getRecipeFromURL(tabURL){
         return sessionRecipe;
     }
 }
+
+/**
+ * Displays an error message for the user
+ * @param {string} message - The message to display
+ * @param {HTMLElement} eContainer - The error message container
+ * @param {Array.<HTMLElement>} contentToHide 
+ */
+export function displayError(message, eContainer, contentToHide){
+    eContainer.innerHTML = `<p>${message}</p>`;
+    eContainer.hidden = false;
+
+    for (const c of contentToHide){
+        c.hidden = true;
+    }
+}

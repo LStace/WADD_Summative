@@ -4,6 +4,7 @@ export class Recipe{
     servings;
     ingredients;
     steps;
+    photoURL;
 
     /**
      * 
@@ -12,13 +13,15 @@ export class Recipe{
      * @param {number} servings - The number of servings this recipe produces
      * @param {Ingredient[]} ingredients - The ingredients needed to make the dish
      * @param {string[]} steps - The steps to follow to create the dish
+     * @param {string} photoURL - ObjectURL of a photo of the recipe
      */
-    constructor(name, desc, servings, ingredients, steps){
+    constructor(name, desc, servings, ingredients, steps, photoURL=null){
         this.name = name;
         this.desc = desc;
         this.servings = servings;
         this.ingredients = ingredients;
-        this.steps = steps; 
+        this.steps = steps;
+        this.photoURL = photoURL;
     }
 }
 

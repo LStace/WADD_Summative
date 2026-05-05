@@ -1,0 +1,23 @@
+/*
+This stylesheet is based upon an example from an answer on Stack Overflow
+Author: Ry- (real name unknown)
+Location: https://stackoverflow.com/a/9468502
+*/
+
+.lined-text {
+    background-attachment: local;
+    background-image:
+        /*linear-gradient(to right, white 10px, transparent 10px),
+        linear-gradient(to left, white 10px, transparent 10px),*/
+        repeating-linear-gradient(
+            /* Modification: Changed two colours to transparent from white and added references to variavles*/
+            rgba(255, 255, 255, 0), 
+            rgba(255, 255, 255, 0) calc(var(--textarea-line-height) - 1px),
+            var(--secondary-color) calc(var(--textarea-line-height) - 1px), 
+            var(--secondary-color)  var(--textarea-line-height), 
+            rgb(0, 0, 0) var(--textarea-line-height)
+        );
+    line-height: var(--textarea-line-height); 
+            /* Modification ends here*/
+    padding-inline: 8px;
+}

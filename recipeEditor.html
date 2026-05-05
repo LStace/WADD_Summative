@@ -2,7 +2,9 @@
 <html lang="en">
     <head>
         <link href="styles.css" rel="stylesheet">
+        <link href="textarea-lines.css" rel="stylesheet">
         <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>Recipe Editor</title>
     </head>
     <body>
@@ -16,39 +18,56 @@
             </nav>
         </header>
         <main>
-            <form id="recipe-form">
-                <label for="recipe-name-input" id="recipe-name-input-lbl">Recipe Title: </label>
-                <input id="recipe-name-input" name="recipe-name-input" type="text" required>
+            <div id="recipe-container" hidden>
+                <form id="recipe-form" class="slide-in">
+                    <div id="recipe-name-input-container">
+                        <label for="recipe-name-input" id="recipe-name-input-lbl">Title:* </label>
+                        <input id="recipe-name-input" name="recipe-name-input" type="text" required>
+                    </div>
 
-                <label for="description-input" id="description-input-lbl">Description: </label>
-                <textarea id="description-input" name="description-input"></textarea>
+                    <div>
+                        <label for="description-input" id="description-input-lbl">Description (optional): </label>
+                        <textarea id="description-input" name="description-input" class="lined-text"></textarea>
+                    </div> 
 
-                <label for="servings-input" id="servings-input-lbl">Servings: </label>
-                <input id="servings-input" type="number" required>
+                    <div>
+                        <label for="servings-input" id="servings-input-lbl">Serves:* </label>
+                        <input id="servings-input" type="number" required>
+                    </div>
 
-                <fieldset id="ingredients-input">
-                    <legend>Ingredients</legend>
-                    <ul id="ingredients-input-list">
-                    </ul>
-                    <button id="add-ingredient-bttn" type="button">Add</button>
-                </fieldset>
+                    <div>
+                        <label for="recipe-photo-upload">A photo of your dish:</label>
+                        <input type="file" id="recipe-photo-upload" name="dish-photo" accept="image/png, image/jpeg">
+                        <img src="#" alt="Your uploaded image" id="photo-preview" hidden>
+                    </div>
 
-                <fieldset id="steps-input">
-                    <legend>Steps</legend>
-                    <ol id="steps-input-list">
-                    </ol>
-                    <button id="add-step-bttn" type="button">Add</button>
-                </fieldset>
+                    <fieldset id="ingredients-input">
+                        <legend>Ingredients</legend>
+                        <ul id="ingredients-input-list">
+                        </ul>
+                        <button id="add-ingredient-bttn" type="button">Add</button>
+                    </fieldset>
 
-                <button type="submit" id="submit-bttn">Save</button>
-            </form>
-            <div id="loading-container">
+                    <fieldset id="steps-input">
+                        <legend>Steps</legend>
+                        <ol id="steps-input-list">
+                        </ol>
+                        <button id="add-step-bttn" type="button">Add</button>
+                    </fieldset>
+
+                    <button type="submit" id="submit-bttn">Save</button>
+                </form>
+            </div>
+            <div id="loading-container" hidden>
                 <p>loading...</p>
             </div>
-            <div id="error-container">
+            <div id="error-container" hidden>
                 <p>error</p>
             </div>
         </main>
+        <footer>
+            
+        </footer>
         <script src="edit_recipe.js" type="module"></script>
     </body>
 </html>

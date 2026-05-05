@@ -1,6 +1,7 @@
 import { displayError, getData, setRecipeInSessionStorage } from "./utils.js";
 
 const recipeContainer = document.getElementById("recipe-container");
+const recipeListContainer = document.getElementById("recipe-list");
 const loadingContainer = document.getElementById("loading-container");
 const errorContainer = document.getElementById("error-container");
 
@@ -45,11 +46,14 @@ function createRecipeCard(recipeObj){
     const recipe = recipeObj.Recipe;
     const recipeCard = document.createElement("a");
     const recipeCardContents = document.createElement("article");
-    recipeCardContents.innerHTML = `<h2>${recipe.name}</h2><p>${recipe.desc}</p>`;
+    recipeCardContents.innerHTML = `<h2>${recipe.name}</h2>`;
+    if (recipeObj.PhotoURI){
+        recipeCardContents.innerHTML += `<img src=${recipeObj.PhotoURI} alt="Photo of ${recipe.name}">`
+    }
     recipeCardContents.className = "recipe-card";
-    recipeCard.className = "recipe-link";
+    recipeCard.className = "recipe-link user-recipe";
     recipeCard.href = `/recipe.html?RecipeID=${recipeObj.RecipeID}`;
-    recipeCard.addEventListener("click", () => {setRecipeInSessionStorage(recipeObj.RecipeID, recipe)});
+    recipeCard.addEventListener("click", () => {setRecipeInSessionStorage(recipeObj.RecipeID, recipe, recipeObj.PhotoURI)});
     recipeCard.appendChild(recipeCardContents);
-    recipeContainer.appendChild(recipeCard);
+    recipeListContainer.appendChild(recipeCard);
 }

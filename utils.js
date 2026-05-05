@@ -65,6 +65,25 @@ export async function updateData(table, dataToSelect, updatedData){
     }
 }
 
+export async function deleteData(table, dataToDelete) {
+    const deleteRequestBody = {
+        action: "delete",
+        data: {
+            select: dataToDelete
+        }
+    }
+
+    const response = await fetch(`${DB_URL}?table=${table}`, {
+        method: "POST",
+        headers: {"Content-Type": "text/plain;charset=utf-8"},
+        body: JSON.stringify(deleteRequestBody)
+    });
+
+    let data = await response.json()
+
+    console.log(data.data);
+}
+
 /**
  * Gets an object describing a recipe and its ID from sessionStorage
  * @returns {object}
@@ -82,11 +101,13 @@ export function getRecipeFromSessionStorage(){
  * @param {number} recipeID 
  * @param {Recipe} recipe 
  */
-export function setRecipeInSessionStorage(recipeID, recipe){
+export function setRecipeInSessionStorage(recipeID, recipe, photoURI){
     const recipeToStore = {
         RecipeID: recipeID,
-        Recipe: recipe
+        Recipe: recipe,
+        PhotoURI: photoURI
     }
+    console.log(recipeToStore);
     sessionStorage.setItem(SessionStorage_RecipeKey, JSON.stringify(recipeToStore));
 }
 
@@ -108,7 +129,7 @@ export async function getRecipeFromURL(tabURL){
             if (recipe.RecipeID === RECIPE_ID){
                 let thisRecipe = recipe;
                 thisRecipe.Recipe = JSON.parse(thisRecipe.Recipe);
-                setRecipeInSessionStorage(RECIPE_ID, thisRecipe.Recipe);
+                setRecipeInSessionStorage(RECIPE_ID, thisRecipe.Recipe, thisRecipe.PhotoURI);
                 return thisRecipe;
             }
         }

@@ -24,20 +24,22 @@ const ingredientFields = [
 document.getElementById("add-ingredient-bttn").addEventListener("click", addIngredient);
 document.getElementById("add-step-bttn").addEventListener("click", addRecipeStep);
 document.getElementById("recipe-form").addEventListener("submit", onRecipeSubmit);
+document.getElementById("recipe-photo-upload").addEventListener("input", onUploadPhoto);
 
 // Get document elements
 const ingredientList = document.getElementById("ingredients-input-list");
 const stepsList = document.getElementById("steps-input-list");
-const recipeForm = document.getElementById("recipe-form");
+const recipeContainer = document.getElementById("recipe-container");
 const loadingContainer = document.getElementById("loading-container");
 const errorContainer = document.getElementById("error-container");
+const photoPreviewImage = document.getElementById("photo-preview");
 
 // Global value containers
 let isNewRecipe;
 let storedRecipe;
 let recipeID;
 
-recipeForm.hidden = true;
+recipeContainer.hidden = true;
 errorContainer.hidden = true;
 loadingContainer.hidden = false;
 
@@ -53,8 +55,7 @@ async function initialiseRecipe(){
             storedRecipe = thisRecipe;
             isNewRecipe = false;
             recipeID = thisRecipe.RecipeID;
-            console.log(thisRecipe);
-            loadRecipe(thisRecipe.Recipe);
+            loadRecipe(thisRecipe.Recipe, thisRecipe.PhotoURI);
         }
 
         else{
@@ -63,14 +64,14 @@ async function initialiseRecipe(){
             addRecipeStep();
         }
 
-        recipeForm.hidden = false;
+        recipeContainer.hidden = false;
         loadingContainer.hidden = true;
     }
     catch (error){
         displayError(
             "Sorry, We couldn't fetch your recipe. Check your internet then try again.",
             errorContainer,
-            [recipeForm, loadingContainer]
+            [recipeContainer, loadingContainer]
         );
     }
     
@@ -80,10 +81,19 @@ async function initialiseRecipe(){
  * Loads the recipe to be edited
  * @param {Recipe} recipe - The recipe to be displayed on the form
  */
-function loadRecipe(recipe){
+function loadRecipe(recipe, photoURI){
     document.getElementById("recipe-name-input").value = recipe.name;
     document.getElementById("description-input").value = recipe.desc;
     document.getElementById("servings-input").value = recipe.servings;
+
+    if (photoURI !== null){
+        photoPreviewImage.src = photoURI;
+        photoPreviewImage.hidden = false;
+    }
+
+    else{
+        photoPreviewImage.hidden = true;
+    }
 
     for (let i = 1; i <= recipe.ingredients.length; i++){
         addIngredient();
@@ -111,7 +121,7 @@ function addIngredient(){
         newInput.name = `${f.name}`;
 
         let newLabel = document.createElement("label");
-        newLabel.innerHTML = `${f.name}:`;
+        newLabel.innerHTML = `${f.name}:*`;
         newLabel.htmlFor = newInput.id;
 
         newIngre.appendChild(newLabel);
@@ -138,12 +148,12 @@ function addRecipeStep(){
 
     let newStepLabel = document.createElement("label");
     newStepLabel.htmlFor = `step-${thisStepNum}-input`;
-    newStepLabel.innerHTML = `Step ${thisStepNum}:`;
+    newStepLabel.innerHTML = `Step ${thisStepNum}:*`;
 
     let newStepInputField = document.createElement("textarea");
     newStepInputField.id = `step-${thisStepNum}-input`;
     newStepInputField.name = `step-${thisStepNum}-input`;
-    newStepInputField.className = "step-input"
+    newStepInputField.className = "step-input lined-text"
     newStepInputField.required = true;
 
     let newStepDeleteBttn = document.createElement("button");
@@ -193,27 +203,47 @@ function deleteRecipeStep(event){
     //event.srcElement.parentElement.remove();
 }
 
+function onUploadPhoto(event){
+    if (event.target.files.length < 1){
+        photoPreviewImage.hidden = true;
+        photoPreviewImage.src = "#";
+    }
+
+    else{
+        photoPreviewImage.src = URL.createObjectURL(event.target.files[0]);
+        photoPreviewImage.hidden = false;
+    }
+}
+
 /**
  * Handles the recipe form submission
  * @param {Event} event 
  */
-async function onRecipeSubmit(event){
-    event.preventDefault()
+function onRecipeSubmit(event){
+    event.preventDefault();
+    document.getElementById("recipe-form").className="slide-out";
+    console.log(document.getElementById("recipe-form").class)
+    setTimeout(uploadRecipe, 1000);
+}
 
+async function uploadRecipe(){
     loadingContainer.innerHTML = "<p>Uploading your recipe...</P>"
-    recipeForm.hidden = true;
+    recipeContainer.hidden = true;
     loadingContainer.hidden = false;
 
     let thisRecipe = compileRecipe();
+    let thisPhoto = getPhotoDataURI();
+
+    console.log(thisRecipe);
 
     try{
         
         if (isNewRecipe){
-            await addRecipe(thisRecipe);
+            await addRecipe(thisRecipe, thisPhoto);
         }
 
         else{
-            await updateRecipe(thisRecipe);
+            await updateRecipe(thisRecipe, thisPhoto);
         }
 
         window.location.href = `/recipe.html?RecipeID=${recipeID}`;
@@ -221,7 +251,7 @@ async function onRecipeSubmit(event){
         displayError(
             "Sorry, We couldn't upload your recipe. Check your internet then try again.",
             errorContainer,
-            [recipeForm, loadingContainer]
+            [recipeContainer, loadingContainer]
         );
     }
 }
@@ -234,53 +264,76 @@ function compileRecipe(){
     let recipeTitle = document.getElementById("recipe-name-input").value;
     let recipeDesc = document.getElementById("description-input").value;
     let recipeServes = document.getElementById("servings-input").value;
+
     let recipeIngredients = new Array();
     let recipeSteps = new Array();
 
     for (let ingredientRow of ingredientList.getElementsByTagName("li")){
         let inputs = ingredientRow.getElementsByTagName("input");
         const newIngredient = new Ingredient(inputs[0].value, inputs[1].value, inputs[2].value);
-        console.log(newIngredient);
         recipeIngredients.push(newIngredient);
     }
     for (let step of document.getElementsByClassName("step-input")){
         recipeSteps.push(step.value);
     }
 
-    return new Recipe(recipeTitle, recipeDesc, recipeServes, recipeIngredients, recipeSteps);
+    return new Recipe(
+        recipeTitle, 
+        recipeDesc, 
+        recipeServes, 
+        recipeIngredients, 
+        recipeSteps
+    );
+}
+
+function getPhotoDataURI(){
+    if (document.getElementById("recipe-photo-upload").files.length > 0 || !photoPreviewImage.hidden){
+        let dataCanvas = document.createElement("canvas");
+        dataCanvas.width = photoPreviewImage.width;
+        dataCanvas.height = photoPreviewImage.height;
+        let ctx = dataCanvas.getContext("2d");
+        ctx.drawImage(photoPreviewImage, 0, 0);
+
+        return dataCanvas.toDataURL("image/jpeg");
+    }
+
+    return null;
 }
 
 /**
  * Adds the recipe object to the database
  * @param {Recipe} recipe 
  */
-async function addRecipe(recipe){
+async function addRecipe(recipe, photoURI){
     recipeID = await createRecipeID();
     await updateRecipeID(recipeID);
 
     const newData = {
         RecipeID: recipeID,
-        Recipe: JSON.stringify(recipe)
+        Recipe: JSON.stringify(recipe),
+        PhotoURI: photoURI
     };
 
     await addData("Recipes", newData);
-
-    //sessionStorage.setItem(SessionStorage_RecipeKey, JSON.stringify(newData))
-    setRecipeInSessionStorage(recipeID, recipe);
+    setRecipeInSessionStorage(recipeID, recipe, photoURI);
 }
 
 /**
  * 
  * @param {Recipe} recipe 
  */
-async function updateRecipe(recipe) {
+async function updateRecipe(recipe, photoURI) {
     const dataToSelect = { RecipeID: storedRecipe.RecipeID};
-    const dataToUpdateWith = { Recipe: JSON.stringify(recipe)};
-    console.log("updating")
+    const dataToUpdateWith = {
+        Recipe: JSON.stringify(recipe),
+        PhotoURI: photoURI
+    };
+
+    console.log(photoURI);
 
     await updateData("Recipes", dataToSelect, dataToUpdateWith);
 
-    setRecipeInSessionStorage(storedRecipe.RecipeID, recipe);
+    setRecipeInSessionStorage(storedRecipe.RecipeID, recipe, photoURI);
 }
 
 /**
@@ -288,11 +341,9 @@ async function updateRecipe(recipe) {
  * @returns {number} - The ID for the user's new recipe
  */
 async function createRecipeID(){
-    console.log("hey")
     let data = await getData("Metadata");
 
     let currID = 0;
-    console.log(data);
     for(let row of data){
         if (row.Field == "IdCount"){
             currID = row.Data + 1;

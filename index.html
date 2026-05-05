@@ -1,12 +1,14 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
     <head>
         <meta charset="utf-8">
+        <link href="styles.css" rel="stylesheet">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>My Website</title>
     </head>
     <body>
         <header>
-            <a href="/"><h1>Recipe Manager</h1></a>
+            <a href="/"><h1 id="website-heading">Recipe Manager</h1></a>
             <nav id="main-nav">
                 <ul>
                     <li><a href="/">My Recipes</a></li>
@@ -16,7 +18,9 @@
         </header>
         <main>
             <div id="recipe-container">
-                <a href="recipeEditor.html">Create Recipe</a>
+                <div id="recipe-list">
+                    <a href="recipeEditor.html" class="recipe-link"><div class="recipe-card"><h2>Create Recipe</h2></div></a>
+                </div>
             </div>
             <div id="loading-container">
                 <p>loading...</p>
@@ -25,6 +29,9 @@
                 <p>error</p>
             </div>
         </main>
+        <footer>
+            
+        </footer>
 
         <script src="main.js" type="module"></script>
     </body>

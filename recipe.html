@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
     <head>
-        <link href="styles.css" rel="stylesheet">
+        <link href="src/styles.css" rel="stylesheet">
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>Recipe</title>
@@ -22,18 +22,18 @@
                     <img src="#" alt="" id="recipe-photo" hidden>
                     <section>
                         <h1 id="recipe-title">Recipe</h1>
-                        <p id="recipe-description">Description</p>
+                        <div id="recipe-description"><p>Description</p></div>
                         <p id="recipe-servings">Servings</p>
                     </section>
                     <section id="ingredients">
                         <h2>Ingredients</h2>
-                        <ul id="ingredients-list">
-                        </ul>
+                        <div id="ingredients-list">
+                        </div>
                     </section>
                     <section id="steps">
                         <h2>Steps</h2>
-                        <ol id="steps-list">
-                        </ol>
+                        <div id="steps-list">
+                        </div>
                     </section>
                 <nav id="button-container">
                     <a id="edit-link">Edit</a>
@@ -55,6 +55,6 @@
             Are you sure you want to delete this recipe?
             <button id="yes-del-bttn">Yes</button><button id="no-del-bttn">No</button>
         </dialog>
-        <script src="display_recipe.js" type="module"></script>
+        <script src="src/display_recipe.js" type="module"></script>
     </body>
 </html>

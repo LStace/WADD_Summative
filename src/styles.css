@@ -207,6 +207,9 @@ footer {
     object-fit: cover;
 }
 
+/*.editor p {
+    border-bottom: var(--secondary-color) solid 1px;
+}*/
 /* Responsive Properties */
 
 @media screen and (max-width: 768px){

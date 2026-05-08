@@ -1,3 +1,5 @@
+import { Delta } from 'quill';
+
 export class Recipe{
     name;
     desc;
@@ -11,8 +13,8 @@ export class Recipe{
      * @param {string} name - The name of the dish
      * @param {string} desc - A description of the dish
      * @param {number} servings - The number of servings this recipe produces
-     * @param {Ingredient[]} ingredients - The ingredients needed to make the dish
-     * @param {string[]} steps - The steps to follow to create the dish
+     * @param {HTMLElement} ingredients - The ingredients needed to make the dish
+     * @param {HTMLElement} steps - The steps to follow to create the dish
      * @param {string} photoURL - ObjectURL of a photo of the recipe
      */
     constructor(name, desc, servings, ingredients, steps, photoURL=null){

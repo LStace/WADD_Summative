@@ -1,8 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
     <head>
-        <link href="styles.css" rel="stylesheet">
-        <link href="textarea-lines.css" rel="stylesheet">
+        <link href="src/styles.css" rel="stylesheet">
+        <link href="src/textarea-lines.css" rel="stylesheet">
+        <link href="/node_modules/quill/dist/quill.snow.css" rel="stylesheet">
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>Recipe Editor</title>
@@ -26,8 +27,9 @@
                     </div>
 
                     <div>
-                        <label for="description-input" id="description-input-lbl">Description (optional): </label>
-                        <textarea id="description-input" name="description-input" class="lined-text"></textarea>
+                        <label id="description-input-lbl">Description (optional): </label>
+                        <!--<textarea id="description-input" name="description-input" class="lined-text"></textarea>!-->
+                        <div id="description-editor" class="lined-text"></div>
                     </div> 
 
                     <div>
@@ -41,19 +43,14 @@
                         <img src="#" alt="Your uploaded image" id="photo-preview" hidden>
                     </div>
 
-                    <fieldset id="ingredients-input">
-                        <legend>Ingredients</legend>
-                        <ul id="ingredients-input-list">
-                        </ul>
-                        <button id="add-ingredient-bttn" type="button">Add</button>
-                    </fieldset>
-
-                    <fieldset id="steps-input">
-                        <legend>Steps</legend>
-                        <ol id="steps-input-list">
-                        </ol>
-                        <button id="add-step-bttn" type="button">Add</button>
-                    </fieldset>
+                    <div>
+                        <label>Ingredients:*</label>
+                        <div id="ingredient-editor" class="lined-text"></div>
+                    </div>
+                    <div>
+                        <label>Steps:*</label>
+                        <div id="steps-editor" class="lined-text"></div>
+                    </div>
 
                     <button type="submit" id="submit-bttn">Save</button>
                 </form>
@@ -68,6 +65,6 @@
         <footer>
             
         </footer>
-        <script src="edit_recipe.js" type="module"></script>
+        <script src="src/edit_recipe.js" type="module"></script>
     </body>
 </html>

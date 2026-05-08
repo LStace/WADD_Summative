@@ -64,17 +64,8 @@ function displayRecipe(thisRecipe, thisPhoto){
         recipePhoto.hidden = false;
     }
 
-    let ingredientList = document.getElementById("ingredients-list");
-
-    for (let i of thisRecipe.ingredients){
-        ingredientList.innerHTML += `<li>${i.quantity} ${i.unit} ${i.name}</li>`;
-    }
-
-    let stepList = document.getElementById("steps-list");
-
-    for (let s of thisRecipe.steps){
-        stepList.innerHTML += `<li>${s}</li>`;
-    }
+    document.getElementById("ingredients-list").innerHTML = thisRecipe.ingredients;
+    document.getElementById("steps-list").innerHTML = thisRecipe.steps;
 
     recipeArticle.hidden = false;
     loadingContainer.hidden = true;

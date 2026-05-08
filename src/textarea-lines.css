@@ -4,7 +4,7 @@ Author: Ry- (real name unknown)
 Location: https://stackoverflow.com/a/9468502
 */
 
-.lined-text {
+.lined-text p, .lined-text li{
     background-attachment: local;
     background-image:
         /*linear-gradient(to right, white 10px, transparent 10px),

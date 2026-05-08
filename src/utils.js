@@ -98,14 +98,17 @@ export function getRecipeFromSessionStorage(){
 
 /**
  * Stores the currently accessed recipe in sessionStorage
- * @param {number} recipeID 
- * @param {Recipe} recipe 
+ * @param {number} recipeID  - The ID of this recipe
+ * @param {Recipe} recipe - Object storing the user's recipe
+ * @param {string} photoURI - Data URI describing the associated image
+ * @param {string} user - The user who created this recipe
  */
-export function setRecipeInSessionStorage(recipeID, recipe, photoURI){
+export function setRecipeInSessionStorage(recipeID, recipe, photoURI, user){
     const recipeToStore = {
         RecipeID: recipeID,
         Recipe: recipe,
-        PhotoURI: photoURI
+        PhotoURI: photoURI,
+        User: user
     }
     console.log(recipeToStore);
     sessionStorage.setItem(SessionStorage_RecipeKey, JSON.stringify(recipeToStore));
@@ -129,7 +132,7 @@ export async function getRecipeFromURL(tabURL){
             if (recipe.RecipeID === RECIPE_ID){
                 let thisRecipe = recipe;
                 thisRecipe.Recipe = JSON.parse(thisRecipe.Recipe);
-                setRecipeInSessionStorage(RECIPE_ID, thisRecipe.Recipe, thisRecipe.PhotoURI);
+                setRecipeInSessionStorage(RECIPE_ID, thisRecipe.Recipe, thisRecipe.PhotoURI, thisRecipe.User);
                 return thisRecipe;
             }
         }

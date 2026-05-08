@@ -1,4 +1,5 @@
 import { Recipe, Ingredient } from "./class-lib.js";
+import { getCurrentUser } from "./account-utils"
 import { displayError, getData, deleteData, getRecipeFromSessionStorage, getRecipeFromURL, SessionStorage_RecipeKey, setRecipeInSessionStorage } from "./utils.js";
 
 document.getElementById("delete-bttn").addEventListener("click", onDeleteButtonClicked);

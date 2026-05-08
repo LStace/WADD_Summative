@@ -1,4 +1,5 @@
 import { displayError, getData, setRecipeInSessionStorage } from "./utils.js";
+import { getCurrentUser } from "./account-utils"
 
 const recipeContainer = document.getElementById("recipe-container");
 const recipeListContainer = document.getElementById("recipe-list");
@@ -18,9 +19,12 @@ async function displayRecipes(){
     try{
         const recipeList = await getData("Recipes");
         console.log(recipeList);
+        console.log(getCurrentUser());
         for (const recipeObj of recipeList){
-            recipeObj.Recipe = JSON.parse(recipeObj.Recipe);
-            createRecipeCard(recipeObj);
+            if (recipeObj.User === getCurrentUser()){
+                recipeObj.Recipe = JSON.parse(recipeObj.Recipe);
+                createRecipeCard(recipeObj);
+            }
         }
         loadingContainer.hidden = true;
         recipeContainer.hidden = false;
@@ -53,7 +57,7 @@ function createRecipeCard(recipeObj){
     recipeCardContents.className = "recipe-card";
     recipeCard.className = "recipe-link user-recipe";
     recipeCard.href = `/recipe.html?RecipeID=${recipeObj.RecipeID}`;
-    recipeCard.addEventListener("click", () => {setRecipeInSessionStorage(recipeObj.RecipeID, recipe, recipeObj.PhotoURI)});
+    recipeCard.addEventListener("click", () => {setRecipeInSessionStorage(recipeObj.RecipeID, recipe, recipeObj.PhotoURI, getCurrentUser())});
     recipeCard.appendChild(recipeCardContents);
     recipeListContainer.appendChild(recipeCard);
 }

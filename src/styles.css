@@ -46,13 +46,17 @@ header{
     z-index: 100;
 }
 
-header a {
+header a, header button {
     color: inherit;
     text-decoration: none;
     transition: 0.3s;
+    background-color: inherit;
+    border: none;
+    font-family: inherit;
+    font-size: inherit;
 }
 
-header a:hover {
+header a:hover, header button:hover {
     color: var(--accent-color);
 }
 
@@ -72,14 +76,8 @@ footer {
     display: flex;
 }
 
-#main-nav a {
+#main-nav a, #main-nav button {
     margin-inline: 2vw;
-}
-
-#loading-container, #error-container{
-
-    height: 100vh;
-    width: 100vw;
 }
 
 /* landing page specific */
@@ -161,6 +159,19 @@ footer {
     max-height: 100%;
 }
 
+/* Classes */
+
+.centred{
+    position: absolute;
+    top: 0;
+    height: 100vh;
+    width: 100vw;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
 .slide-in{
     animation: slide-in 1s 1 ease-in-out;
 }
@@ -206,11 +217,6 @@ footer {
     height: 100%;
     object-fit: cover;
 }
-
-/*.editor p {
-    border-bottom: var(--secondary-color) solid 1px;
-}*/
-/* Responsive Properties */
 
 @media screen and (max-width: 768px){
     

@@ -13,6 +13,7 @@
             <a href="/"><h1>Recipe Manager</h1></a>
             <nav id="main-nav">
                 <ul>
+                    <li><button id="log-out-button">Log Out</button></li>
                     <li><a href="/">My Recipes</a></li>
                     <li><a href="/recipeEditor.html">Create New Recipe</a></li>
                 </ul>
@@ -56,15 +57,20 @@
                 </form>
             </div>
             <div id="loading-container" hidden>
-                <p>loading...</p>
+                <div class="centred">
+                    <p>loading...</p>
+                </div>
             </div>
             <div id="error-container" hidden>
-                <p>error</p>
+                <div class="centred">
+                    <p>error</p>
+                </div>
             </div>
         </main>
         <footer>
             
         </footer>
+        <script src="src/account-manager.js" type="module"></script>
         <script src="src/edit_recipe.js" type="module"></script>
     </body>
 </html>

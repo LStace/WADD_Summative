@@ -1,9 +1,11 @@
 import { getData, addData, updateData, setRecipeInSessionStorage, getRecipeFromSessionStorage, getRecipeFromURL, displayError } from "./utils.js";
 import { Recipe, Ingredient } from "./class-lib.js";
+import { getCurrentUser } from "./account-utils"
 import Underline from '@editorjs/underline';
 import Quill from 'quill';
 import { Delta } from 'quill';
 import Link from 'quill/formats/link';
+
 
 const quillOptions = {
   modules: {
@@ -44,7 +46,7 @@ initialiseRecipe();
 async function initialiseRecipe(){
     try{
         let thisRecipe = await getRecipeFromURL(window.location.search);
-        if (thisRecipe !== null){
+        if (thisRecipe !== null && thisRecipe.User === getCurrentUser()){
             storedRecipe = thisRecipe;
             isNewRecipe = false;
             recipeID = thisRecipe.RecipeID;
@@ -185,7 +187,8 @@ async function addRecipe(recipe, photoURI){
     const newData = {
         RecipeID: recipeID,
         Recipe: JSON.stringify(recipe),
-        PhotoURI: photoURI
+        PhotoURI: photoURI,
+        User: getCurrentUser()
     };
 
     await addData("Recipes", newData);
@@ -203,7 +206,7 @@ async function updateRecipe(recipe, photoURI) {
         PhotoURI: photoURI
     };
     await updateData("Recipes", dataToSelect, dataToUpdateWith);
-    setRecipeInSessionStorage(storedRecipe.RecipeID, recipe, photoURI);
+    setRecipeInSessionStorage(storedRecipe.RecipeID, recipe, photoURI, getCurrentUser());
 }
 
 /**

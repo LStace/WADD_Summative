@@ -1,12 +1,11 @@
-import { displayError, getData, setRecipeInSessionStorage } from "./utils.js";
+import { getData, setRecipeInSessionStorage } from "./utils.js";
 import { getCurrentUser } from "./account-utils"
 
 const recipeContainer = document.getElementById("recipe-container");
-const recipeListContainer = document.getElementById("recipe-list");
 const loadingContainer = document.getElementById("loading-container");
 const errorContainer = document.getElementById("error-container");
 
-recipeContainer.hidden = true;
+recipeContainer.style.display = "none";
 loadingContainer.hidden = false;
 errorContainer.hidden = true;
 
@@ -27,13 +26,12 @@ async function displayRecipes(){
             }
         }
         loadingContainer.hidden = true;
-        recipeContainer.hidden = false;
+        recipeContainer.style.display = "inherit";
     } catch(error){
-        displayError(
-            "Sorry, We couldn't fetch your recipes. Check your internet then try again.",
-            errorContainer,
-            [recipeContainer, loadingContainer]
-        );
+        errorContainer.innerHTML = "<p>Sorry, We couldn't fetch your recipes. Check your internet then try again.</p>";
+        errorContainer.hidden = false;
+        loadingContainer.hidden = true;
+        recipeContainer.style.display = "none";
     }
     
 }
@@ -49,15 +47,12 @@ async function displayRecipes(){
 function createRecipeCard(recipeObj){
     const recipe = recipeObj.Recipe;
     const recipeCard = document.createElement("a");
-    const recipeCardContents = document.createElement("article");
-    recipeCardContents.innerHTML = `<h2>${recipe.name}</h2>`;
     if (recipeObj.PhotoURI){
-        recipeCardContents.innerHTML += `<img src=${recipeObj.PhotoURI} alt="Photo of ${recipe.name}">`
+        recipeCard.innerHTML = `<img src=${recipeObj.PhotoURI} alt="Photo of ${recipe.name}">`
     }
-    recipeCardContents.className = "recipe-card";
+    recipeCard.innerHTML += `${recipe.name}`;
     recipeCard.className = "recipe-link user-recipe";
     recipeCard.href = `/recipe.html?RecipeID=${recipeObj.RecipeID}`;
     recipeCard.addEventListener("click", () => {setRecipeInSessionStorage(recipeObj.RecipeID, recipe, recipeObj.PhotoURI, getCurrentUser())});
-    recipeCard.appendChild(recipeCardContents);
-    recipeListContainer.appendChild(recipeCard);
+    recipeContainer.appendChild(recipeCard);
 }

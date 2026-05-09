@@ -1,0 +1,57 @@
+#recipe-container {
+    grid-column: 1/-1;
+    display: grid;
+    grid-template-columns: subgrid;
+    grid-gap: inherit;
+}
+
+.recipe-link {
+    position: relative;
+    overflow: hidden;
+
+    display: grid;
+    grid-template-columns: 1fr;
+    align-items: center;
+    justify-items: center;
+
+    grid-column: span 4;
+    text-decoration: none;
+
+    color: var(--secondary-color);
+    background-color: var(--primary-color-darker-shade);
+    box-shadow: 0px 0px var(--accent-color);
+
+    font-size: 1.5rem;
+
+
+    height: 10vw;
+    width: 100%;
+
+    border-radius: 30px;
+    
+    transition: 0.5s;
+}
+
+.recipe-link:hover{
+    box-shadow: 10px 10px var(--accent-color);
+    color: var(--secondary-color);
+    margin-left: -10px;
+    margin-top: -10px;
+}
+
+.recipe-link img{
+    display: block;
+    height: 100%;
+    object-fit: cover;
+    width: 100%;
+}
+
+.recipe-link p {
+    align-self: center;
+}
+
+.user-recipe{
+    grid-template: 10vw / 1fr 1fr;
+    justify-items: start;
+    grid-gap: inherit;
+}

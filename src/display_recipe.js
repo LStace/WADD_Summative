@@ -1,6 +1,6 @@
 import { Recipe, Ingredient } from "./class-lib.js";
 import { getCurrentUser } from "./account-utils"
-import { displayError, getData, deleteData, getRecipeFromSessionStorage, getRecipeFromURL, SessionStorage_RecipeKey, setRecipeInSessionStorage } from "./utils.js";
+import { getData, deleteData, getRecipeFromSessionStorage, getRecipeFromURL, SessionStorage_RecipeKey, setRecipeInSessionStorage } from "./utils.js";
 
 document.getElementById("delete-bttn").addEventListener("click", onDeleteButtonClicked);
 document.getElementById("yes-del-bttn").addEventListener("click", () =>{
@@ -13,9 +13,9 @@ document.getElementById("no-del-bttn").addEventListener("click", () => {
 
 const loadingContainer = document.getElementById("loading-container");
 const errorContainer = document.getElementById("error-container");
-const recipeArticle = document.getElementById("recipe-container");
+const recipeArticle = document.getElementById("recipe");
 
-recipeArticle.hidden = true;
+recipeArticle.style.display = "none";
 errorContainer.hidden = true;
 loadingContainer.hidden = false;
 
@@ -36,7 +36,7 @@ async function tryloadRecipe(){
             displayRecipe(recipeToDisplay.Recipe, recipeToDisplay.PhotoURI);
         }
         else{
-            displayError("Sorry, we couldn't find your recipe");
+            errorContainer.innerHTML = "<p>Sorry, we couldn't find your recipe</p>"
             errorContainer.hidden = false;
             loadingContainer.hidden = true;
         }
@@ -44,11 +44,9 @@ async function tryloadRecipe(){
         console.log(recipeToDisplay);
     } catch (error){
         console.log(error);
-        displayError(
-            "Sorry, We couldn't fetch your recipe. Check your internet then try again.",
-            errorContainer,
-            [recipeArticle, loadingContainer]
-        );
+        errorContainer.innerHTML = "<p>Sorry, we couldn't find your recipe</p>"
+        errorContainer.hidden = false;
+        loadingContainer.hidden = true;
     }
 
 }
@@ -68,7 +66,7 @@ function displayRecipe(thisRecipe, thisPhoto){
     document.getElementById("ingredients-list").innerHTML = thisRecipe.ingredients;
     document.getElementById("steps-list").innerHTML = thisRecipe.steps;
 
-    recipeArticle.hidden = false;
+    recipeArticle.style.display = "inherit";
     loadingContainer.hidden = true;
 }
 
@@ -89,10 +87,8 @@ async function onDelete(){
         sessionStorage.removeItem(SessionStorage_RecipeKey);
         window.location.href = "/";
     } catch (error) {
-        displayError(
-            "Sorry, We couldn't upload your recipe. Check your internet then try again.",
-            errorContainer,
-            [recipeArticle, loadingContainer]
-        );
+        errorContainer.innerHTML = "<p>Sorry, we couldn't find your recipe</p>"
+        errorContainer.hidden = false;
+        loadingContainer.hidden = true;
     }
 }

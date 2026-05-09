@@ -1,0 +1,63 @@
+#recipe{
+    display: inherit;
+    grid-template: repeat(3, auto) / subgrid;
+    grid-column: 1 / -1;
+    margin: 0;
+}
+
+#recipe-photo {
+    grid-column: 2 / 6;
+    grid-row: 1 / 4;
+    width: 100%;
+    object-fit: cover;
+    border: var(--secondary-color) 3px solid
+}
+
+#recipe-title, #recipe-description, #recipe-servings {
+    grid-column: 6 / 12;
+    width: 100%;
+}
+
+#ingredients {
+    grid-column: 2 / 6;
+    border-right: var(--secondary-color) 3px solid;
+}
+
+#recipe #steps{
+    grid-column: 6 / 12;
+}
+
+#button-container {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: subgrid;
+}
+
+#edit-link {
+    grid-column: 10/12;
+    grid-row: 1/2;
+}
+
+#delete-bttn {
+    grid-column: 2/4;
+    grid-row: 1/2;
+
+}
+
+.button-link {
+    text-decoration: none;
+    text-align: center;
+    display: block;
+    background-color: transparent;
+    border: var(--accent-color-darker) 5px solid;
+    color: var(--accent-color-darker);
+    border-radius: 32px;
+    font-size: 1.25rem;
+    line-height: 2.5rem;
+    transition: 0.5s;
+}
+
+.button-link:hover {
+    background-color: var(--accent-color-darker);
+    color: var(--primary-color);
+}

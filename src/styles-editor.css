@@ -1,0 +1,22 @@
+#recipe-form div, #recipe-form li {
+    margin-top: 1rem;
+}
+
+#recipe-form input{
+    background-color: rgba(0, 0, 0, 0);
+    color: var(--body-text-color);
+}
+
+#recipe-form input{
+    border-top: 0;
+    border-inline: 0;
+}
+
+#recipe-name-input-container, #recipe-name-input-container input{
+    font-size: 3rem;
+}
+
+#photo-preview{
+    max-width: 100%;
+    max-height: 100%;
+}

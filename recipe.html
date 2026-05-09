@@ -2,6 +2,7 @@
 <html lang="en">
     <head>
         <link href="src/styles.css" rel="stylesheet">
+        <link href="src/styles-viewer.css" rel="stylesheet">
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>Recipe</title>
@@ -18,30 +19,26 @@
             </nav>
         </header>
         <main>
-            <div id="recipe-container" hidden>
-                <article id="recipe" class="slide-in">
-                    <img src="#" alt="" id="recipe-photo" hidden>
-                    <section>
-                        <h1 id="recipe-title">Recipe</h1>
-                        <div id="recipe-description"><p>Description</p></div>
-                        <p id="recipe-servings">Servings</p>
-                    </section>
-                    <section id="ingredients">
-                        <h2>Ingredients</h2>
-                        <div id="ingredients-list">
-                        </div>
-                    </section>
-                    <section id="steps">
-                        <h2>Steps</h2>
-                        <div id="steps-list">
-                        </div>
-                    </section>
-                <nav id="button-container">
-                    <a id="edit-link">Edit</a>
-                    <button id="delete-bttn">Delete</button>
-                </nav>
-                </article>
-            </div>
+            <article id="recipe" class="slide-in">
+                <img src="#" alt="" id="recipe-photo" hidden>
+                <h1 id="recipe-title">Recipe</h1>
+                <div id="recipe-description"><p>Description</p></div>
+                <p id="recipe-servings">Servings</p>
+                <section id="ingredients">
+                    <h2>Ingredients</h2>
+                    <div id="ingredients-list">
+                    </div>
+                </section>
+                <section id="steps">
+                    <h2>Steps</h2>
+                    <div id="steps-list">
+                    </div>
+                </section>
+            <nav id="button-container">
+                <a id="edit-link" class="button-link">Edit</a>
+                <button id="delete-bttn" class="button-link">Delete</button>
+            </nav>
+            </article>
             <div id="loading-container" hidden>
                 <div class="centred">
                     <p>Loading...</p>

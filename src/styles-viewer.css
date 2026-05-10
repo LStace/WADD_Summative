@@ -1,21 +1,26 @@
 #recipe{
     display: inherit;
-    grid-template: repeat(3, auto) / subgrid;
+    grid-template: repeat(5, auto) / subgrid;
     grid-column: 1 / -1;
+    grid-gap:inherit;
     margin: 0;
 }
 
-#recipe-photo {
+#photo-container {
     grid-column: 2 / 6;
     grid-row: 1 / 4;
     width: 100%;
+    height: 100%;
+    overflow: hidden;
+    border: var(--secondary-color) 3px solid;
     object-fit: cover;
-    border: var(--secondary-color) 3px solid
+    background-size: 100%;
 }
 
 #recipe-title, #recipe-description, #recipe-servings {
     grid-column: 6 / 12;
     width: 100%;
+    margin: 0;
 }
 
 #ingredients {
@@ -23,41 +28,91 @@
     border-right: var(--secondary-color) 3px solid;
 }
 
-#recipe #steps{
+#steps{
     grid-column: 6 / 12;
 }
 
 #button-container {
+    margin-top: 30px;
     grid-column: 1 / -1;
     display: grid;
     grid-template-columns: subgrid;
 }
 
 #edit-link {
-    grid-column: 10/12;
+    grid-column: 9/12;
     grid-row: 1/2;
 }
 
 #delete-bttn {
-    grid-column: 2/4;
+    grid-column: 2/5;
     grid-row: 1/2;
 
 }
 
-.button-link {
-    text-decoration: none;
-    text-align: center;
-    display: block;
-    background-color: transparent;
-    border: var(--accent-color-darker) 5px solid;
-    color: var(--accent-color-darker);
-    border-radius: 32px;
-    font-size: 1.25rem;
-    line-height: 2.5rem;
-    transition: 0.5s;
+@media screen and (max-width: 768px){
+    main {
+        margin-inline: 10px;
+    }
+
+    #recipe {
+        padding-inline: 20px;
+    }
+
+    #photo-container, #ingredients {
+        grid-column: 1 / 5;
+    }
+
+    #recipe-title, #recipe-description, #recipe-servings, #steps {
+        grid-column: 5 / 9;
+    }
+
+    #button-container {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: subgrid;
+    }
+
+    #edit-link {
+        grid-column: 6/9;
+    }
+
+    #delete-bttn {
+        grid-column: 1/4;
+
+    }
 }
 
-.button-link:hover {
-    background-color: var(--accent-color-darker);
-    color: var(--primary-color);
+@media screen and (max-width: 425px){
+    #recipe{
+        padding-inline: 10px;
+    }
+    
+    #photo-container, #ingredients, #recipe-title, #recipe-description, #recipe-servings, #steps {
+        grid-column: 1 / -1;
+        grid-row: initial;
+    }
+
+    #photo-container {
+        height: 60vw;
+    }
+
+    #ingredients {
+        border: none;
+    }
+
+    #button-container {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: subgrid;
+    }
+
+    #edit-link {
+        grid-column: 3/5;
+    }
+
+    #delete-bttn {
+        grid-column: 1/3;
+
+    }
 }

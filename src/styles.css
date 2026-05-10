@@ -68,7 +68,7 @@ header a:hover, header button:hover {
 
 main {
     display: grid;
-    grid-template-columns: repeat(12, 1fr);
+    grid-template-columns: repeat(12, minmax(0, 1fr));
     grid-gap: 40px;
     margin-inline: 12.5vw;
     margin-top: 2vw;
@@ -129,9 +129,31 @@ a:hover {
     animation: slide-out 1s 1 ease-in-out;
 }
 
+.button-link {
+    text-decoration: none;
+    text-align: center;
+    display: block;
+    background-color: transparent;
+    border: var(--accent-color-darker) 5px solid;
+    color: var(--accent-color-darker);
+    border-radius: 32px;
+    font-size: 1.25rem;
+    line-height: 2.5rem;
+    transition: 0.5s;
+}
+
+.button-link:hover {
+    background-color: var(--accent-color-darker);
+    color: var(--primary-color);
+}
+
+.button-link:focus {
+    background-color: white;
+}
+
 @media screen and (max-width: 768px){
     main {
-        grid-template-columns: repeat(8, 1fr);
+        grid-template-columns: repeat(8, minmax(0, 1fr));
         margin-inline: 20px;
         gap: 20px
     }
@@ -139,9 +161,13 @@ a:hover {
 
 @media screen and (max-width: 425px){
     main {
-        grid-template-columns: repeat(4, 1fr);
-        margin-inline: 30px;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        margin-inline: 20px;
         gap: 40px;
+    }
+
+    .button-link {
+        font-size: 1.125rem;
     }
 }
 

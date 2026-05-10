@@ -58,9 +58,10 @@ function displayRecipe(thisRecipe, thisPhoto){
     document.getElementById("recipe-servings").innerHTML = `Servings: ${thisRecipe.servings}`;
 
     if (thisPhoto !== null){
-        let recipePhoto = document.getElementById("recipe-photo");
+        /*let recipePhoto = document.getElementById("recipe-photo");
         recipePhoto.src = thisPhoto;
-        recipePhoto.hidden = false;
+        recipePhoto.hidden = false;*/
+        document.getElementById("photo-container").style.backgroundImage = `url(${thisPhoto})`
     }
 
     document.getElementById("ingredients-list").innerHTML = thisRecipe.ingredients;

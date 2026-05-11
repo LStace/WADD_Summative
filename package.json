@@ -12,6 +12,8 @@
     "vite": "^8.0.10"
   },
   "dependencies": {
-    "quill": "^2.0.3"
+    "@fortawesome/fontawesome-free": "^7.2.0",
+    "font-awesome": "^4.7.0",
+    "quill": "^2.0.2"
   }
 }

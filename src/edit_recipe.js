@@ -1,3 +1,6 @@
+//<link href="/node_modules/quill/dist/quill.snow.css" rel="stylesheet"></link>
+import "../node_modules/quill/dist/quill.snow.css";
+
 import { getData, addData, updateData, setRecipeInSessionStorage, getRecipeFromSessionStorage, getRecipeFromURL } from "./utils.js";
 import { Recipe, Ingredient } from "./class-lib.js";
 import { getCurrentUser } from "./account-utils"

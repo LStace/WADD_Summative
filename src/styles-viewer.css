@@ -14,7 +14,8 @@
     overflow: hidden;
     border: var(--secondary-color) 3px solid;
     object-fit: cover;
-    background-size: 100%;
+    background-size: cover;
+    background-repeat: no-repeat;
 }
 
 #recipe-title, #recipe-description, #recipe-servings {

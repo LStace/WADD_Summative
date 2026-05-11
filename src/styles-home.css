@@ -32,7 +32,7 @@
     transition: 0.5s;
 }
 
-.recipe-link:hover{
+.recipe-link:hover, .recipe-link:focus {
     box-shadow: 10px 10px var(--accent-color);
     color: var(--secondary-color);
     margin-left: -10px;

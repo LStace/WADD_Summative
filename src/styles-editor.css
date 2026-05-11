@@ -1,22 +1,66 @@
-#recipe-form div, #recipe-form li {
+#recipe-form {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template: auto / subgrid;
+    grid-gap: inherit;
+}
+
+#recipe-form h1 {
+    text-align: center;
+}
+
+#recipe-form > div, #recipe-form li {
     margin-top: 1rem;
+}
+
+#recipe-form > * {
+    grid-column: 2 / -2;
+}
+
+#recipe-form .lined-text {
+    height: fit-content;
 }
 
 #recipe-form input{
     background-color: rgba(0, 0, 0, 0);
     color: var(--body-text-color);
-}
-
-#recipe-form input{
     border-top: 0;
     border-inline: 0;
 }
 
-#recipe-name-input-container, #recipe-name-input-container input{
-    font-size: 3rem;
+#submit-bttn {
+    grid-column: 3 / -3;
+}
+
+#recipe-name-input-container {
+    display: flex;
+}
+
+#recipe-name-input-container input{
+    flex-grow: 10;
 }
 
 #photo-preview{
     max-width: 100%;
     max-height: 100%;
+}
+
+@media screen and (max-width: 768px){
+     main {
+        margin-inline: 10px;
+    }
+
+    #recipe-form {
+        padding-inline: 20px;
+    }
+    
+    #recipe-form * {
+        grid-column: 1 / -1;
+    }
+}
+
+@media screen and (max-width: 425px){
+    #recipe-form {
+        padding-inline: 10px;
+    }
 }

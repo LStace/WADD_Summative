@@ -2,7 +2,8 @@
 <html lang="en">
     <head>
         <link href="src/styles.css" rel="stylesheet">
-        <link href="src/textarea-lines.css" rel="stylesheet">
+        <link href="src/styles-editor.css" rel="stylesheet">
+        <link href="src/lined-text.css" rel="stylesheet">
         <link href="/node_modules/quill/dist/quill.snow.css" rel="stylesheet">
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -13,60 +14,54 @@
             <a href="/"><h1>Recipe Manager</h1></a>
             <nav id="main-nav">
                 <ul>
-                    <li><button id="log-out-button">Log Out</button></li>
-                    <li><a href="/">My Recipes</a></li>
-                    <li><a href="/recipeEditor.html">Create New Recipe</a></li>
+                    <li><button id="log-out-button">Log Out<div class="link-underline"></div></button></li>
+                    <li><a href="/">My Recipes <div class="link-underline"></div></a></li>
+                    <li><a href="/recipeEditor.html">Create New Recipe<div class="link-underline"></div></a></li>
                 </ul>
             </nav>
         </header>
         <main>
-            <div id="recipe-container" hidden>
-                <form id="recipe-form" class="slide-in">
-                    <div id="recipe-name-input-container">
-                        <label for="recipe-name-input" id="recipe-name-input-lbl">Title:* </label>
-                        <input id="recipe-name-input" name="recipe-name-input" type="text" required>
-                    </div>
-
-                    <div>
-                        <label id="description-input-lbl">Description (optional): </label>
-                        <!--<textarea id="description-input" name="description-input" class="lined-text"></textarea>!-->
-                        <div id="description-editor" class="lined-text"></div>
-                    </div> 
-
-                    <div>
-                        <label for="servings-input" id="servings-input-lbl">Serves:* </label>
-                        <input id="servings-input" type="number" required>
-                    </div>
-
-                    <div>
-                        <label for="recipe-photo-upload">A photo of your dish:</label>
-                        <input type="file" id="recipe-photo-upload" name="dish-photo" accept="image/png, image/jpeg">
-                        <img src="#" alt="Your uploaded image" id="photo-preview" hidden>
-                    </div>
-
-                    <div>
-                        <label>Ingredients:*</label>
-                        <div id="ingredient-editor" class="lined-text"></div>
-                    </div>
-                    <div>
-                        <label>Steps:*</label>
-                        <div id="steps-editor" class="lined-text"></div>
-                    </div>
-
-                    <button type="submit" id="submit-bttn">Save</button>
-                </form>
-            </div>
-            <div id="loading-container" hidden>
-                <div class="centred">
-                    <p>loading...</p>
+            <form id="recipe-form" class="slide-in recipe-paper">
+                <h1>My Recipe</h1>
+                <div id="recipe-name-input-container">
+                    <label for="recipe-name-input" id="recipe-name-input-lbl">Title:<span class="required-asterisk">*</span></label>
+                    <input id="recipe-name-input" name="recipe-name-input" type="text" required>
                 </div>
-            </div>
-            <div id="error-container" hidden>
-                <div class="centred">
-                    <p>error</p>
+
+                <div>
+                    <label id="description-input-lbl">Description (optional): </label>
+                    <div id="description-editor" class="lined-text"></div>
+                </div> 
+
+                <div>
+                    <label for="servings-input" id="servings-input-lbl">Serves:<span class="required-asterisk">*</span></label>
+                    <input id="servings-input" type="number" required>
                 </div>
-            </div>
+
+                <div>
+                    <label for="recipe-photo-upload">A photo of your dish:</label>
+                    <input type="file" id="recipe-photo-upload" name="dish-photo" accept="image/png, image/jpeg, image/webp">
+                    <img src="#" alt="Your uploaded image" id="photo-preview" hidden>
+                </div>
+
+                <div>
+                    <label>Ingredients:<span class="required-asterisk">*</span></label>
+                    <div id="ingredient-editor" class="lined-text"></div>
+                </div>
+                <div>
+                    <label>Steps:<span class="required-asterisk">*</span></label>
+                    <div id="steps-editor" class="lined-text"></div>
+                </div>
+
+                <button type="submit" id="submit-bttn" class="button-link">Save</button>
+            </form>
         </main>
+        <div id="loading-container" class="centred" hidden>
+            <p>Loading...</p>
+        </div>
+        <div id="error-container" class="centred" hidden>
+            <p>Sorry an error has occurred</p>
+        </div>
         <footer>
             
         </footer>

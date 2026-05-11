@@ -1,4 +1,4 @@
-import { getData, addData, updateData, setRecipeInSessionStorage, getRecipeFromSessionStorage, getRecipeFromURL, displayError } from "./utils.js";
+import { getData, addData, updateData, setRecipeInSessionStorage, getRecipeFromSessionStorage, getRecipeFromURL } from "./utils.js";
 import { Recipe, Ingredient } from "./class-lib.js";
 import { getCurrentUser } from "./account-utils"
 import Underline from '@editorjs/underline';
@@ -9,7 +9,27 @@ import Link from 'quill/formats/link';
 
 const quillOptions = {
   modules: {
-    toolbar: true,
+    toolbar: [
+        ['bold', 'italic', 'underline', 'strike'],
+        ['link', 'formula'],
+        [{ 'indent': '-1'}, { 'indent': '+1' }],
+        [{ 'header': [1, 2, 3, 4, 5, 6, false] }],
+        [{ 'color': [] }, { 'background': [] }],
+        [{ 'align': [] }],
+    ],
+    // Keyboard settings fix eternal tab trap
+    keyboard : {
+        bindings : {
+            tab : {
+                key : 9,
+                shiftKey : null,
+                handler : () => {
+                    console.log("escape Quill")
+                    return true;
+                }
+            }
+        }
+    }
   },
   theme: 'snow'
 };
@@ -19,24 +39,24 @@ const descriptionQuill = new Quill('#description-editor', quillOptions);
 const ingredientQuill = new Quill('#ingredient-editor', quillOptions);
 const stepsQuill = new Quill('#steps-editor', quillOptions);
 
-// Add event listeners
-document.getElementById("recipe-form").addEventListener("submit", onRecipeSubmit);
-document.getElementById("recipe-photo-upload").addEventListener("input", onUploadPhoto);
-
 // Get document elements
-const recipeContainer = document.getElementById("recipe-container");
+const recipeForm = document.getElementById("recipe-form");
 const loadingContainer = document.getElementById("loading-container");
 const errorContainer = document.getElementById("error-container");
 const photoPreviewImage = document.getElementById("photo-preview");
+
+// Add event listeners
+recipeForm.addEventListener("submit", onRecipeSubmit);
+document.getElementById("recipe-photo-upload").addEventListener("input", onUploadPhoto);
 
 // Global value containers
 let isNewRecipe;
 let storedRecipe;
 let recipeID;
 
-recipeContainer.hidden = true;
-errorContainer.hidden = true;
-loadingContainer.hidden = false;
+recipeForm.style.display = "none";
+errorContainer.style.display = "none";
+loadingContainer.style.display = "flex";
 
 initialiseRecipe();
 
@@ -57,15 +77,14 @@ async function initialiseRecipe(){
             isNewRecipe = true;
         }
 
-        recipeContainer.hidden = false;
-        loadingContainer.hidden = true;
+        recipeForm.style.display = "grid";
+        loadingContainer.style.display = "none";
     }
     catch (error){
-        displayError(
-            "Sorry, We couldn't fetch your recipe. Check your internet then try again.",
-            errorContainer,
-            [recipeContainer, loadingContainer]
-        );
+        console.log(error);
+        errorContainer.innerHTML = "<p>Sorry, We couldn't fetch your recipe. Check your internet then try again.</p>"
+        errorContainer.style.display = "flex";
+        recipeForm.style.display = "none";
     }
     
 }
@@ -81,26 +100,30 @@ function loadRecipe(recipe, photoURI){
 
     if (photoURI !== null){
         photoPreviewImage.src = photoURI;
-        photoPreviewImage.hidden = false;
+        photoPreviewImage.style.display = "flex";
     }
 
     else{
-        photoPreviewImage.hidden = true;
+        photoPreviewImage.style.display = "none";
     }
 
     ingredientQuill.root.innerHTML = recipe.ingredients;
     stepsQuill.root.innerHTML = recipe.steps;
 }
 
+/**
+ * Handles photo being uploaded and shows a preview image
+ * @param {Event} event 
+ */
 function onUploadPhoto(event){
     if (event.target.files.length < 1){
-        photoPreviewImage.hidden = true;
+        photoPreviewImage.style.display = "none";
         photoPreviewImage.src = "#";
     }
 
     else{
         photoPreviewImage.src = URL.createObjectURL(event.target.files[0]);
-        photoPreviewImage.hidden = false;
+        photoPreviewImage.style.display = "flex";
     }
 }
 
@@ -110,14 +133,30 @@ function onUploadPhoto(event){
  */
 function onRecipeSubmit(event){
     event.preventDefault();
-    document.getElementById("recipe-form").className="slide-out";
+
+    // Quill editor input validation
+    if (isEditorEmpty(ingredientQuill)){
+        alert("Ingredients field cannot be empty")
+        return;
+    }
+
+    if (isEditorEmpty(stepsQuill)){
+        alert("Steps field cannot be empty")
+        return;
+    }
+
+
+    recipeForm.className = "slide-out";
     setTimeout(uploadRecipe, 900);
 }
 
+/**
+ * Uploads the submitted recipe to storage
+ */
 async function uploadRecipe(){
     loadingContainer.innerHTML = "<p>Uploading your recipe...</P>"
-    recipeContainer.hidden = true;
-    loadingContainer.hidden = false;
+    recipeForm.style.display = "none";
+    loadingContainer.style.display = "flex";
 
     let thisRecipe = compileRecipe();
     let thisPhoto = getPhotoDataURI();
@@ -134,11 +173,11 @@ async function uploadRecipe(){
 
         window.location.href = `/recipe.html?RecipeID=${recipeID}`;
     } catch (error){
-        displayError(
-            "Sorry, We couldn't upload your recipe. Check your internet then try again.",
-            errorContainer,
-            [recipeContainer, loadingContainer]
-        );
+        console.log(error);
+        errorContainer.innerHTML = "<p>Sorry, We couldn't upload your recipe. Check your internet then try again.</p>"
+        loadingContainer.style.display = "none";
+        errorContainer.style.display = "flex";
+        recipeForm.style.display = "none";
     }
 }
 
@@ -162,6 +201,19 @@ function compileRecipe(){
     );
 }
 
+/**
+ * Checks if there has been any input into the editor other than whitespace
+ * @param {Quill} editor - The editor to check the contents of
+ * @returns {boolean}
+ */
+function isEditorEmpty(editor){
+    return editor.getText().trim() == '';
+}
+
+/**
+ * Gets the DataURL of any photo associated with the recipe
+ * @returns {string}
+ */
 function getPhotoDataURI(){
     if (document.getElementById("recipe-photo-upload").files.length > 0 || !photoPreviewImage.hidden){
         let dataCanvas = document.createElement("canvas");
@@ -169,8 +221,11 @@ function getPhotoDataURI(){
         dataCanvas.height = photoPreviewImage.height;
         let ctx = dataCanvas.getContext("2d");
         ctx.drawImage(photoPreviewImage, 0, 0);
-
         return dataCanvas.toDataURL("image/jpeg");
+    }
+
+    else if (!isNewRecipe){
+        return storedRecipe.PhotoURI;
     }
 
     return null;
@@ -192,7 +247,7 @@ async function addRecipe(recipe, photoURI){
     };
 
     await addData("Recipes", newData);
-    setRecipeInSessionStorage(recipeID, recipe, photoURI);
+    setRecipeInSessionStorage(recipeID, recipe, photoURI, getCurrentUser());
 }
 
 /**

@@ -37,12 +37,15 @@ body {
     margin: 0;
     background-color: var(--primary-color);
     font-size: var(--p-font-size);
+    color: var(--secondary-color);
 }
 
 header{
     position: sticky;
     padding-inline: 3vw;
     top: 0;
+    left: 0;
+    height: 5.6rem;
     width: 100vw;
     background-color: var(--secondary-color);
     color: var(--header-text-color);
@@ -60,9 +63,28 @@ header a, header button {
     border: none;
     font-family: inherit;
     font-size: inherit;
+    text-align: center;
 }
 
-header a:hover, header button:hover {
+header ul {
+    text-decoration: none;
+    list-style: none;
+    padding: 0;
+    display: flex;
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+}
+
+header li {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-items: center;
+}
+
+header a:hover, header button:hover, header a:focus, header button:focus {
     color: var(--accent-color);
 }
 
@@ -83,26 +105,36 @@ a {
     color: var(--accent-color-darker);
 }
 
-a:hover {
+a:hover, a:focus {
     color: var(--accent-color);
 }
 
 #main-nav {
     float: right;
+    width: 40%;
 }
 
-#main-nav ul {
-    text-decoration: none;
-    list-style: none;
-    padding: 0;
-    display: flex;
+#loading-container, #error-container {
+    display: none;
 }
 
-#main-nav a, #main-nav button {
-    margin-inline: 2vw;
+.link-underline {
+    width: 0;
+    position: relative;
+    height: 5px;
+    margin-top: 5px;
+    background-color: var(--primary-color);
+    transition: 0.3s;
+    left: 50%
 }
 
-#recipe, #recipe-form{
+header a:hover .link-underline, header button:hover .link-underline {
+    width: 100%;
+    left: 0;
+    background-color: var(--accent-color);
+}
+
+.recipe-paper {
     background-color: var(--primary-color-darker-shade);
     color: var(--body-text-color);
     margin-top: 30px;
@@ -149,6 +181,10 @@ a:hover {
 
 .button-link:focus {
     background-color: white;
+}
+
+.required-asterisk {
+    color: #F00;
 }
 
 @media screen and (max-width: 768px){

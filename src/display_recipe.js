@@ -16,8 +16,8 @@ const errorContainer = document.getElementById("error-container");
 const recipeArticle = document.getElementById("recipe");
 
 recipeArticle.style.display = "none";
-errorContainer.hidden = true;
-loadingContainer.hidden = false;
+errorContainer.style.display = "none";
+loadingContainer.style.display = "flex";
 
 
 let editLink = document.getElementById("edit-link");
@@ -37,16 +37,16 @@ async function tryloadRecipe(){
         }
         else{
             errorContainer.innerHTML = "<p>Sorry, we couldn't find your recipe</p>"
-            errorContainer.hidden = false;
-            loadingContainer.hidden = true;
+            errorContainer.style.display = "flex";
+            loadingContainer.style.display = "none";
         }
 
         console.log(recipeToDisplay);
     } catch (error){
         console.log(error);
         errorContainer.innerHTML = "<p>Sorry, we couldn't find your recipe</p>"
-        errorContainer.hidden = false;
-        loadingContainer.hidden = true;
+        errorContainer.style.display = "flex";
+        loadingContainer.style.display = "none";
     }
 
 }
@@ -54,21 +54,22 @@ async function tryloadRecipe(){
 function displayRecipe(thisRecipe, thisPhoto){
     document.title = thisRecipe.name;
     document.getElementById("recipe-title").innerHTML = thisRecipe.name;
-    document.getElementById("recipe-description").innerHTML = thisRecipe.desc;
+    document.getElementById("recipe-description").innerHTML = thisRecipe.desc.replaceAll(/\u00A0/g, ' ');
+    console.log(document.getElementById("recipe-description").innerText)
     document.getElementById("recipe-servings").innerHTML = `Servings: ${thisRecipe.servings}`;
 
     if (thisPhoto !== null){
         /*let recipePhoto = document.getElementById("recipe-photo");
         recipePhoto.src = thisPhoto;
-        recipePhoto.hidden = false;*/
-        document.getElementById("photo-container").style.backgroundImage = `url(${thisPhoto})`
+        recipePhoto.style.display = "flex";*/
+        document.getElementById("photo-container").style.backgroundImage = `url(${thisPhoto})`;
     }
 
-    document.getElementById("ingredients-list").innerHTML = thisRecipe.ingredients;
-    document.getElementById("steps-list").innerHTML = thisRecipe.steps;
+    document.getElementById("ingredients-list").innerHTML = thisRecipe.ingredients.replaceAll(/\u00A0/g, ' ');
+    document.getElementById("steps-list").innerHTML = thisRecipe.steps.replaceAll(/\u00A0/g, ' ');
 
     recipeArticle.style.display = "inherit";
-    loadingContainer.hidden = true;
+    loadingContainer.style.display = "none";
 }
 
 async function onDeleteButtonClicked(){
@@ -77,8 +78,8 @@ async function onDeleteButtonClicked(){
 
 async function onDelete(){
     loadingContainer.innerHTML = "<p>Deleting your recipe...</p>"
-    recipeArticle.hidden = true;
-    loadingContainer.hidden = false;
+    recipeArticle.style.display = "none";
+    loadingContainer.style.display = "flex";
     try{
         let thisRecipe = await getRecipeFromURL(window.location.search);
         let selection = {
@@ -89,7 +90,7 @@ async function onDelete(){
         window.location.href = "/";
     } catch (error) {
         errorContainer.innerHTML = "<p>Sorry, we couldn't find your recipe</p>"
-        errorContainer.hidden = false;
-        loadingContainer.hidden = true;
+        errorContainer.style.display = "flex";
+        loadingContainer.style.display = "none";
     }
 }

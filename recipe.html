@@ -13,14 +13,14 @@
             <a href="/"><h1>Recipe Manager</h1></a>
             <nav id="main-nav">
                 <ul>
-                    <li><button id="log-out-button">Log Out</button></li>
-                    <li><a href="/">My Recipes</a></li>
-                    <li><a href="/recipeEditor.html">Create New Recipe</a></li>
+                    <li><button id="log-out-button">Log Out<div class="link-underline"></div></button></li>
+                    <li><a href="/">My Recipes <div class="link-underline"></div></a></li>
+                    <li><a href="/recipeEditor.html">Create New Recipe<div class="link-underline"></div></a></li>
                 </ul>
             </nav>
         </header>
         <main>
-            <article id="recipe" class="slide-in">
+            <article id="recipe" class="slide-in recipe-paper">
                 <h1 id="recipe-title">Recipe</h1>
                 <div id="photo-container">
                     <img src="#" alt="" id="recipe-photo" hidden>
@@ -44,15 +44,11 @@
             </article>
             
         </main>
-        <div id="loading-container" hidden>
-            <div class="centred">
-                <p>Loading...</p>
-            </div>
+        <div id="loading-container" class="centred" hidden>
+            <p>Loading...</p>
         </div>
-        <div id="error-container" hidden>
-            <div class="centred">
-                <p>Sorry an error has occurred</p>
-            </div>
+        <div id="error-container" class="centred" hidden>
+            <p>Sorry an error has occurred</p>
         </div>
         <footer>
 

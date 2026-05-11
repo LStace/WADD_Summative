@@ -6,8 +6,8 @@ const loadingContainer = document.getElementById("loading-container");
 const errorContainer = document.getElementById("error-container");
 
 recipeContainer.style.display = "none";
-loadingContainer.hidden = false;
-errorContainer.hidden = true;
+loadingContainer.style.display = "flex";
+errorContainer.style.display = "none";
 
 displayRecipes();
 
@@ -25,12 +25,12 @@ async function displayRecipes(){
                 createRecipeCard(recipeObj);
             }
         }
-        loadingContainer.hidden = true;
+        loadingContainer.style.display = "none";
         recipeContainer.style.display = "inherit";
     } catch(error){
         errorContainer.innerHTML = "<p>Sorry, We couldn't fetch your recipes. Check your internet then try again.</p>";
-        errorContainer.hidden = false;
-        loadingContainer.hidden = true;
+        errorContainer.style.display = "flex";
+        loadingContainer.style.display = "none";
         recipeContainer.style.display = "none";
     }
     

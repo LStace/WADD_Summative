@@ -18,6 +18,7 @@ Location: https://stackoverflow.com/a/9468502
             var(--secondary-color) var(--textarea-line-height)
         );
     line-height: var(--textarea-line-height); 
-            /* Modification ends here*/
+    font-size: 1.125rem;
+    /* Modification ends here*/
     margin-right: 8px;
 }

@@ -2,7 +2,11 @@
     grid-column: 1/-1;
     display: grid;
     grid-template-columns: subgrid;
-    grid-gap: inherit;
+    gap: inherit;
+}
+
+#user-heading {
+    grid-column: 1 / -1;
 }
 
 .recipe-link {
@@ -24,7 +28,7 @@
     font-size: 1.5rem;
 
 
-    height: 10vw;
+    height: 8rem;
     width: 100%;
 
     border-radius: 30px;
@@ -41,7 +45,7 @@
 
 .recipe-link img{
     display: block;
-    height: 100%;
+    min-height: 100%;
     object-fit: cover;
     width: 100%;
 }
@@ -51,7 +55,7 @@
 }
 
 .user-recipe{
-    grid-template: 10vw / 1fr 1fr;
+    grid-template-columns:  1fr 1fr;
     justify-items: start;
-    grid-gap: inherit;
+    gap: inherit;
 }

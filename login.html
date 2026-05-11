@@ -3,6 +3,7 @@
     <head>
         <meta charset="utf-8">
         <link href="src/styles.css" rel="stylesheet">
+        <link href="src/styles-login.css" rel="stylesheet">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>My Website</title>
     </head>
@@ -12,14 +13,14 @@
             </nav>
         </header>
         <main>
-            <form class="centred">
+            <form id="login-form" class="recipe-paper slide-in">
                 <h1 id="website-heading">Recipe Manager</h1>
-                <div>
+                <div id="username-container">
                     <label for="username" required>Username:</label>
-                    <input id="username" name="username">
+                    <input id="username" name="username" autocomplete="username" required>
                 </div>
 
-                <button>Log In</button>
+                <button class="button-link" id="login-button">Log In</button>
             </form>
         </main>
         <footer></footer>

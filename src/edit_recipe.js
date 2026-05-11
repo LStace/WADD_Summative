@@ -1,10 +1,7 @@
 import { getData, addData, updateData, setRecipeInSessionStorage, getRecipeFromSessionStorage, getRecipeFromURL } from "./utils.js";
 import { Recipe, Ingredient } from "./class-lib.js";
 import { getCurrentUser } from "./account-utils"
-import Underline from '@editorjs/underline';
 import Quill from 'quill';
-import { Delta } from 'quill';
-import Link from 'quill/formats/link';
 
 
 const quillOptions = {
@@ -207,7 +204,7 @@ function compileRecipe(){
  * @returns {boolean}
  */
 function isEditorEmpty(editor){
-    return editor.getText().trim() == '';
+    return editor.getText().trim() === '';
 }
 
 /**
@@ -215,7 +212,7 @@ function isEditorEmpty(editor){
  * @returns {string}
  */
 function getPhotoDataURI(){
-    if (document.getElementById("recipe-photo-upload").files.length > 0 || !photoPreviewImage.hidden){
+    if (document.getElementById("recipe-photo-upload").files.length > 0){
         let dataCanvas = document.createElement("canvas");
         dataCanvas.width = photoPreviewImage.width;
         dataCanvas.height = photoPreviewImage.height;
@@ -225,6 +222,7 @@ function getPhotoDataURI(){
     }
 
     else if (!isNewRecipe){
+        console.log(storedRecipe.PhotoURI);
         return storedRecipe.PhotoURI;
     }
 
@@ -273,7 +271,7 @@ async function createRecipeID(){
 
     let currID = 0;
     for(let row of data){
-        if (row.Field == "IdCount"){
+        if (row.Field === "IdCount"){
             currID = row.Data + 1;
             break;
         }

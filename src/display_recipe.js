@@ -1,6 +1,4 @@
-import { Recipe, Ingredient } from "./class-lib.js";
-import { getCurrentUser } from "./account-utils"
-import { getData, deleteData, getRecipeFromSessionStorage, getRecipeFromURL, SessionStorage_RecipeKey, setRecipeInSessionStorage } from "./utils.js";
+import { clearRecipeInSessionStorage, deleteData, getRecipeFromURL } from "./utils.js";
 
 document.getElementById("delete-bttn").addEventListener("click", onDeleteButtonClicked);
 document.getElementById("yes-del-bttn").addEventListener("click", () =>{
@@ -86,7 +84,7 @@ async function onDelete(){
             RecipeID: thisRecipe.RecipeID
         }
         await deleteData("Recipes", selection);
-        sessionStorage.removeItem(SessionStorage_RecipeKey);
+        clearRecipeInSessionStorage();
         window.location.href = "/";
     } catch (error) {
         errorContainer.innerHTML = "<p>Sorry, we couldn't find your recipe</p>"

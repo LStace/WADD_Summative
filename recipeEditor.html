@@ -22,10 +22,10 @@
         </header>
         <main>
             <form id="recipe-form" class="slide-in recipe-paper">
-                <h1>My Recipe</h1>
+                <h1 id="user-heading"><span id="username-display"></span> New Recipe</h1>
                 <div id="recipe-name-input-container">
                     <label for="recipe-name-input" id="recipe-name-input-lbl">Title:<span class="required-asterisk">*</span></label>
-                    <input id="recipe-name-input" name="recipe-name-input" type="text" required>
+                    <input id="recipe-name-input" name="recipe-name" type="text" required>
                 </div>
 
                 <div>
@@ -33,9 +33,21 @@
                     <div id="description-editor" class="lined-text"></div>
                 </div> 
 
-                <div>
-                    <label for="servings-input" id="servings-input-lbl">Serves:<span class="required-asterisk">*</span></label>
-                    <input id="servings-input" type="number" required>
+                <div class="inline-input">
+                    <div>
+                        <label for="servings-input" id="servings-input-lbl">Serves:<span class="required-asterisk">*</span></label>
+                        <input id="servings-input" name="servings" type="number" required>
+                    </div>
+
+                    <div>
+                        <label for="prep-input" id="prep-input-lbl">Prep Time:<span class="required-asterisk">*</span></label>
+                        <input id="prep-input" name="prep-time" type="number" required>
+                    </div>
+
+                    <div>
+                        <label for="cook-input" id="cook-input-lbl">Cook Time:<span class="required-asterisk">*</span></label>
+                        <input id="cook-input" name="cook-time" type="number" required>
+                    </div>
                 </div>
 
                 <div>

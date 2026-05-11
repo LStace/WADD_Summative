@@ -1,5 +1,5 @@
 const DB_URL = "https://script.google.com/macros/s/AKfycbyjHSezAf3F24jLTrkSbCQKg5KGQvQWd3WSeK4mj_4Dz9GePQgZVP2KTCf7VqwqwWzJ/exec";
-export const SessionStorage_RecipeKey = "OpenRecipe";
+const SessionStorage_RecipeKey = "OpenRecipe";
 
 /**
  * Gets data from the database
@@ -89,11 +89,7 @@ export async function deleteData(table, dataToDelete) {
  * @returns {object}
  */
 export function getRecipeFromSessionStorage(){
-    const storedRecipe = JSON.parse(sessionStorage.getItem(SessionStorage_RecipeKey));
-    if (storedRecipe !== null){
-        //storedRecipe.recipe = JSON.parse(storedRecipe);
-    }
-    return storedRecipe;
+    return JSON.parse(sessionStorage.getItem(SessionStorage_RecipeKey));
 }
 
 /**
@@ -113,6 +109,14 @@ export function setRecipeInSessionStorage(recipeID, recipe, photoURI, user){
     console.log(recipeToStore);
     sessionStorage.setItem(SessionStorage_RecipeKey, JSON.stringify(recipeToStore));
 }
+
+/**
+ * Deletes the recipe currently in session storage
+ */
+export function clearRecipeInSessionStorage(){
+    sessionStorage.removeIte(SessionStorage_RecipeKey);
+}
+
 
 export async function getRecipeFromURL(tabURL){
     const RECIPE_ID = parseInt( new URLSearchParams(tabURL).get("RecipeID"));

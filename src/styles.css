@@ -15,7 +15,7 @@
     --accent-color-darker: #B82B00;
 
     --header-text-color: var(--primary-color);
-    --body-text-color: var(var(--secondary-color));
+    --body-text-color: var(--secondary-color);
 
     --textarea-font-size: 1rem;
     --textarea-line-height: calc(var(--textarea-font-size) * 1.5);
@@ -91,7 +91,7 @@ header a:hover, header button:hover, header a:focus, header button:focus {
 main {
     display: grid;
     grid-template-columns: repeat(12, minmax(0, 1fr));
-    grid-gap: 40px;
+    gap: 40px;
     margin-inline: 12.5vw;
     margin-top: 2vw;
 }
@@ -140,6 +140,7 @@ header a:hover .link-underline, header button:hover .link-underline {
     margin-top: 30px;
     padding-block: 3vw;
     position: relative;
+    height: fit-content;
 }
 
 .centred{
@@ -166,12 +167,12 @@ header a:hover .link-underline, header button:hover .link-underline {
     text-align: center;
     display: block;
     background-color: transparent;
-    border: var(--accent-color-darker) 5px solid;
+    border: var(--accent-color-darker) 3px solid;
     color: var(--accent-color-darker);
     border-radius: 32px;
-    font-size: 1.25rem;
-    line-height: 2.5rem;
-    transition: 0.5s;
+    font-size: 1.125rem;
+    line-height: 1.5rem;
+    transition: 0.3s;
 }
 
 .button-link:hover {
@@ -199,11 +200,7 @@ header a:hover .link-underline, header button:hover .link-underline {
     main {
         grid-template-columns: repeat(4, minmax(0, 1fr));
         margin-inline: 20px;
-        gap: 40px;
-    }
-
-    .button-link {
-        font-size: 1.125rem;
+        gap: 20px;
     }
 }
 

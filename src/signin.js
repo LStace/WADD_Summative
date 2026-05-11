@@ -1,4 +1,4 @@
-import { getCurrentUser, setUserInLocalStorage } from "./account-utils";
+import { getAttemptedPage, getCurrentUser, setUserInLocalStorage } from "./account-utils";
 
 document.getElementsByTagName("form")[0].addEventListener("submit", onSubmit);
 
@@ -9,6 +9,15 @@ if (getCurrentUser() !== null && getCurrentUser() !== undefined){
 
 async function onSubmit(event){
     event.preventDefault();
-    setUserInLocalStorage(document.getElementById("username").value);
-    window.location = "/";
+    setUserInLocalStorage(document.getElementById("username").value.trim());
+
+    let lastAttemptedPage = getAttemptedPage()
+    if (lastAttemptedPage !== null){
+        window.location = lastAttemptedPage;
+    }
+
+    else{
+        window.location = "/";
+    }
+    
 }

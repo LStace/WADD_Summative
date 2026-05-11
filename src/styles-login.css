@@ -1,0 +1,33 @@
+#login-form {
+    grid-column: 3 / 11;
+    display: inherit;
+    grid-template: repeat(3, auto) / subgrid;
+    row-gap: 10vh;
+}
+
+#website-heading {
+    font-size: 3rem;
+    grid-column: 1 / -1;
+    grid-row: 1 / 2;
+    text-align: center;
+    margin-top: 5vh;
+}
+
+#username-container {
+    display: flex;
+    justify-content: center;
+    align-items: baseline;
+    grid-row: 2 / 3;
+    grid-column: 2/8;
+}
+
+#username-container input {
+    margin-left: 5px;
+    height: 2rem;
+}
+
+#login-button {
+    margin-top: 30px;
+    grid-row: 3 / 4;
+    grid-column: 4/6;
+}

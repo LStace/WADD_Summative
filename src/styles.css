@@ -111,7 +111,7 @@ a:hover, a:focus {
 
 #main-nav {
     float: right;
-    width: 40%;
+    width: 50%;
 }
 
 #loading-container, #error-container {
@@ -196,11 +196,15 @@ header a:hover .link-underline, header button:hover .link-underline {
     }
 }
 
-@media screen and (max-width: 425px){
+@media screen and (max-width: 500px){
     main {
         grid-template-columns: repeat(4, minmax(0, 1fr));
         margin-inline: 20px;
         gap: 20px;
+    }
+
+    .mobile-hide-text {
+        font-size: 0;
     }
 }
 

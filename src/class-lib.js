@@ -1,5 +1,3 @@
-import { Delta } from 'quill';
-
 export class Recipe{
     name;
     desc;

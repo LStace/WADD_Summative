@@ -2,7 +2,7 @@
 import "../node_modules/quill/dist/quill.snow.css";
 
 import { getData, addData, updateData, setRecipeInSessionStorage, getRecipeFromSessionStorage, getRecipeFromURL } from "./utils.js";
-import { Recipe, Ingredient } from "./class-lib.js";
+import { Recipe } from "./class-lib.js";
 import { getCurrentUser } from "./account-utils"
 import Quill from 'quill';
 
@@ -11,10 +11,10 @@ const quillOptions = {
   modules: {
     toolbar: [
         ['bold', 'italic', 'underline', 'strike'],
-        ['link', 'formula'],
+        ['link'],
+        [{ 'list': 'ordered'}, { 'list': 'bullet' }],
         [{ 'indent': '-1'}, { 'indent': '+1' }],
-        [{ 'header': [1, 2, 3, 4, 5, 6, false] }],
-        [{ 'color': [] }, { 'background': [] }],
+        [{ 'header': [] }],
         [{ 'align': [] }],
     ],
     // Keyboard settings fix eternal tab trap
@@ -96,7 +96,9 @@ async function initialiseRecipe(){
 function loadRecipe(recipe, photoURI){
     document.getElementById("recipe-name-input").value = recipe.name;
     descriptionQuill.root.innerHTML = recipe.desc;
-    document.getElementById("servings-input").value = recipe.servings;
+    document.getElementById("servings-input").value = recipe.makes;
+    document.getElementById("prep-input").value = recipe.prep;
+    document.getElementById("cook-input").value = recipe.cook;
 
     if (photoURI !== null){
         photoPreviewImage.src = photoURI;
@@ -109,6 +111,8 @@ function loadRecipe(recipe, photoURI){
 
     ingredientQuill.root.innerHTML = recipe.ingredients;
     stepsQuill.root.innerHTML = recipe.steps;
+
+    document.getElementById("back-button").href = `/Recipe.html${window.location.search}`
 }
 
 /**
@@ -154,7 +158,7 @@ function onRecipeSubmit(event){
  * Uploads the submitted recipe to storage
  */
 async function uploadRecipe(){
-    loadingContainer.innerHTML = "<p>Uploading your recipe...</P>"
+    document.getElementById('loading-text').innerText = "Uploading your recipe..."
     recipeForm.style.display = "none";
     loadingContainer.style.display = "flex";
 
@@ -189,6 +193,8 @@ function compileRecipe(){
     let recipeTitle = document.getElementById("recipe-name-input").value;
     let recipeDesc = descriptionQuill.getSemanticHTML();
     let recipeServes = document.getElementById("servings-input").value;
+    let recipePrep = document.getElementById("prep-input").value;
+    let recipeCook = document.getElementById("cook-input").value;
     let recipeIngredients = ingredientQuill.getSemanticHTML();
     let recipeSteps = stepsQuill.getSemanticHTML();
 
@@ -196,9 +202,11 @@ function compileRecipe(){
         recipeTitle, 
         recipeDesc, 
         recipeServes, 
+        recipePrep,
+        recipeCook,
         recipeIngredients, 
         recipeSteps
-    );
+    );s
 }
 
 /**

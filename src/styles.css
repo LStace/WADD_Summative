@@ -1,8 +1,10 @@
+@import url('https://fonts.googleapis.com/css2?family=Indie+Flower&display=swap');
+
 :root{
     /* CSS Variables */
     /* Font Families */
     --heading-font: 'Times New Roman', Times, serif;
-    --body-font: 'Courier New', Courier, monospace;
+    --body-font: 'Indie Flower';
 
     /* Font Sizes */
     --p-font-size: 1.125rem;
@@ -36,8 +38,21 @@ html{
 body {
     margin: 0;
     background-color: var(--primary-color);
-    font-size: var(--p-font-size);
     color: var(--secondary-color);
+}
+
+body, button, input, .ql-editor {
+    font-family: var(--body-font);
+    font-size: var(--p-font-size);
+
+}
+
+label {
+    font-weight: 700;
+}
+
+h1, h2, h3 {
+    font-family: var(--heading-font);
 }
 
 header{
@@ -92,13 +107,19 @@ main {
     display: grid;
     grid-template-columns: repeat(12, minmax(0, 1fr));
     gap: 40px;
-    margin-inline: 12.5vw;
+    /*margin-inline: 12.5vw;*/
+    margin-inline: clamp(30px, calc(50vw - 500px), 12.5vw);
     margin-top: 2vw;
 }
 
 footer {
     height: 30px;
     width: 100vw;
+}
+
+dialog {
+    background-color: var(--primary-color);
+    border: var(--secondary-color) 3px solid;
 }
 
 a {
@@ -116,6 +137,15 @@ a:hover, a:focus {
 
 #loading-container, #error-container {
     display: none;
+}
+
+#loading-anim {
+    border: 30px var(--accent-color-darker) dotted;
+    border-radius: 360px;
+    width: clamp(280px, 20vw, 20vw);
+    height: clamp(280px, 20vw, 20vw);
+    position: absolute;
+    animation: load 2s linear infinite normal;
 }
 
 .link-underline {
@@ -175,24 +205,37 @@ header a:hover .link-underline, header button:hover .link-underline {
     transition: 0.3s;
 }
 
-.button-link:hover {
+.button-link:hover, .button-link:focus{
     background-color: var(--accent-color-darker);
     color: var(--primary-color);
 }
 
-.button-link:focus {
-    background-color: white;
+.button-container {
+    margin-top: 30px;
+    grid-column: 1 / -1;
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+}
+
+.button-container > * {
+    width: 30%;
 }
 
 .required-asterisk {
     color: #F00;
 }
 
-@media screen and (max-width: 768px){
+
+@media screen and (max-width: 800px){
     main {
         grid-template-columns: repeat(8, minmax(0, 1fr));
         margin-inline: 20px;
         gap: 20px
+    }
+
+    .mobile-hide-text {
+        font-size: 0;
     }
 }
 
@@ -202,13 +245,30 @@ header a:hover .link-underline, header button:hover .link-underline {
         margin-inline: 20px;
         gap: 20px;
     }
-
-    .mobile-hide-text {
-        font-size: 0;
-    }
 }
 
 /* Animations */
+@keyframes load {
+    0% {
+        transform: rotate(0deg) scale(1);
+    }
+
+    50% {
+        transform: rotate(180deg) scale(0.5);
+    }
+
+    100% {
+        transform: rotate(360deg) scale(1);
+    }
+}
+
+/*
+border: 30px black dotted;
+    border-radius: 360px;
+    width: 25vw;
+    height: 25vw;
+    position: absolute;
+*/
 
 @keyframes slide-in {
     0% {

@@ -1,3 +1,4 @@
+import { Recipe } from "./class-lib.js";
 import { clearRecipeInSessionStorage, deleteData, getRecipeFromURL } from "./utils.js";
 
 document.getElementById("delete-bttn").addEventListener("click", onDeleteButtonClicked);
@@ -49,17 +50,21 @@ async function tryloadRecipe(){
 
 }
 
+/**
+ * Extracts information about thisRecipe and puts it into the HTML document
+ * @param {Recipe} thisRecipe - The recipe to display
+ * @param {string} thisPhoto - Data URI describing the recipe's photo
+ */
 function displayRecipe(thisRecipe, thisPhoto){
     document.title = thisRecipe.name;
     document.getElementById("recipe-title").innerHTML = thisRecipe.name;
     document.getElementById("recipe-description").innerHTML = thisRecipe.desc.replaceAll(/\u00A0/g, ' ');
     console.log(document.getElementById("recipe-description").innerText)
-    document.getElementById("recipe-servings").innerHTML = `Servings: ${thisRecipe.servings}`;
+    document.getElementById("recipe-servings").innerText = thisRecipe.makes;
+    document.getElementById("recipe-prep").innerText = thisRecipe.prep;
+    document.getElementById("recipe-cook").innerText = thisRecipe.cook;
 
     if (thisPhoto !== null){
-        /*let recipePhoto = document.getElementById("recipe-photo");
-        recipePhoto.src = thisPhoto;
-        recipePhoto.style.display = "flex";*/
         document.getElementById("photo-container").style.backgroundImage = `url(${thisPhoto})`;
     }
 
@@ -75,7 +80,7 @@ async function onDeleteButtonClicked(){
 }
 
 async function onDelete(){
-    loadingContainer.innerHTML = "<p>Deleting your recipe...</p>"
+    document.getElementById('loading-text').innerText = "Deleting your recipe..."
     recipeArticle.style.display = "none";
     loadingContainer.style.display = "flex";
     try{
@@ -87,7 +92,8 @@ async function onDelete(){
         clearRecipeInSessionStorage();
         window.location.href = "/";
     } catch (error) {
-        errorContainer.innerHTML = "<p>Sorry, we couldn't find your recipe</p>"
+        console.log(error);
+        errorContainer.innerHTML = "<p>Sorry, we couldn't delete your recipe</p>"
         errorContainer.style.display = "flex";
         loadingContainer.style.display = "none";
     }

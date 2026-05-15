@@ -28,6 +28,7 @@ async function displayRecipes(){
         loadingContainer.style.display = "none";
         recipeContainer.style.display = "inherit";
     } catch(error){
+        console.log(error)
         errorContainer.innerHTML = "<p>Sorry, We couldn't fetch your recipes. Check your internet then try again.</p>";
         errorContainer.style.display = "flex";
         loadingContainer.style.display = "none";

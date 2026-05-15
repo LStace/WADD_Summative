@@ -33,8 +33,10 @@
     border-inline: 0;
 }
 
-#submit-bttn {
-    grid-column: 3 / -3;
+#button-container {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: space-around;
 }
 
 #recipe-name-input-container {
@@ -55,7 +57,7 @@
     justify-content: space-between;
 }
 
-@media screen and (max-width: 768px){
+@media screen and (max-width: 800px){
      main {
         margin-inline: 10px;
     }
@@ -66,12 +68,6 @@
     
     #recipe-form > * {
         grid-column: 1 / -1;
-    }
-}
-
-@media screen and (max-width: 425px){
-    #recipe-form {
-        padding-inline: 10px;
     }
 
     .inline-input {
@@ -85,4 +81,11 @@
         display: grid;
         grid-template-columns: subgrid;
     }
+}
+
+@media screen and (max-width: 500px){
+    #recipe-form {
+        padding-inline: 10px;
+    }
+
 }

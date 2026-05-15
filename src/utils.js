@@ -20,20 +20,16 @@ export async function getData(table) {
  * @param {object} dataToAdd - The data to add to the table.
  */
 export async function addData(table, dataToAdd){
-    try {
-        const body = {
-            action: "add",
-            data: dataToAdd
-        };
+    const body = {
+        action: "add",
+        data: dataToAdd
+    };
 
-        const response = await fetch(`${DB_URL}?table=${table}`, {
-            method: "POST",
-            headers: { "Content-Type": "text/plain;charset=utf-8" },
-            body: JSON.stringify(body)
-        });
-    } catch (error){
-        console.log(error);
-    }
+    const response = await fetch(`${DB_URL}?table=${table}`, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(body)
+    });
 }
 
 /**
@@ -43,26 +39,21 @@ export async function addData(table, dataToAdd){
  * @param {object} updatedData - An object describing the fields that need to be changed.
  */
 export async function updateData(table, dataToSelect, updatedData){
-    try{
-        const updateIDRequestBody = {
-            action: "update",
-            data: {
-                select: dataToSelect,
-                update: updatedData
-            }
-        };
+    const updateIDRequestBody = {
+        action: "update",
+        data: {
+            select: dataToSelect,
+            update: updatedData
+        }
+    };
 
-        const response = await fetch(`${DB_URL}?table=${table}`, {
-            method: "POST",
-            headers: {"Content-Type": "text/plain;charset=utf-8"},
-            body: JSON.stringify(updateIDRequestBody)
-        });
+    const response = await fetch(`${DB_URL}?table=${table}`, {
+        method: "POST",
+        headers: {"Content-Type": "text/plain;charset=utf-8"},
+        body: JSON.stringify(updateIDRequestBody)
+    });
 
-        console.log(response);
-
-    } catch(error){
-        console.log(error);
-    }
+    console.log(response);
 }
 
 export async function deleteData(table, dataToDelete) {
@@ -114,7 +105,7 @@ export function setRecipeInSessionStorage(recipeID, recipe, photoURI, user){
  * Deletes the recipe currently in session storage
  */
 export function clearRecipeInSessionStorage(){
-    sessionStorage.removeIte(SessionStorage_RecipeKey);
+    sessionStorage.removeItem(SessionStorage_RecipeKey);
 }
 
 

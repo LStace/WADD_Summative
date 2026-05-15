@@ -11,27 +11,29 @@
     </head>
     <body>
         <header>
-            <a href="/"><h1>Recipe Manager</h1></a>
+            <a href="/"><h1 id="website-heading">
+                R<span class="mobile-hide-text">ecipe </span>M<span class="mobile-hide-text">anager</span>
+            </h1></a>
             <nav id="main-nav">
                 <ul>
                     <li>
                         <a href="/login" id="log-out-button">
                             <i class="fa-solid fa-right-from-bracket fa-lg"></i>
-                            Log Out
+                            <span class="mobile-hide-text">Log Out</span>
                             <div class="link-underline"></div>
                         </a>
                     </li>
                     <li>
                         <a href="/">
                             <i class="fa-solid fa-house fa-lg"></i>
-                            My Recipes
+                            <span class="mobile-hide-text">My Recipes</span>
                             <div class="link-underline"></div>
                         </a>
                     </li>
                     <li>
                         <a href="/recipeEditor.html">
                             <i class="fa-solid fa-circle-plus fa-lg"></i>
-                            Create New Recipe
+                            <span class="mobile-hide-text">Create New Recipe</span>
                             <div class="link-underline"></div>
                         </a>
                     </li>
@@ -53,18 +55,18 @@
 
                 <div class="inline-input">
                     <div>
-                        <label for="servings-input" id="servings-input-lbl">Serves:<span class="required-asterisk">*</span></label>
-                        <input id="servings-input" name="servings" type="number" required>
+                        <label for="servings-input" id="servings-input-lbl">Makes:<span class="required-asterisk">*</span></label>
+                        <input id="servings-input" name="makes" type="text" required>
                     </div>
 
                     <div>
                         <label for="prep-input" id="prep-input-lbl">Prep Time:<span class="required-asterisk">*</span></label>
-                        <input id="prep-input" name="prep-time" type="number" required>
+                        <input id="prep-input" name="prep-time" type="text" required>
                     </div>
 
                     <div>
                         <label for="cook-input" id="cook-input-lbl">Cook Time:<span class="required-asterisk">*</span></label>
-                        <input id="cook-input" name="cook-time" type="number" required>
+                        <input id="cook-input" name="cook-time" type="text" required>
                     </div>
                 </div>
 
@@ -83,11 +85,15 @@
                     <div id="steps-editor" class="lined-text"></div>
                 </div>
 
-                <button type="submit" id="submit-bttn" class="button-link">Save</button>
+                <div class="button-container">
+                    <a id="back-button" class="button-link" href="/">Back</a>
+                    <button type="submit" id="submit-bttn" class="button-link">Save</button>
+                </div>
             </form>
         </main>
         <div id="loading-container" class="centred" hidden>
-            <p>Loading...</p>
+            <p id="loading-text">Loading...</p>
+            <div id="loading-anim"></div>
         </div>
         <div id="error-container" class="centred" hidden>
             <p>Sorry an error has occurred</p>

@@ -48,8 +48,13 @@ async function displayRecipes(){
 function createRecipeCard(recipeObj){
     const recipe = recipeObj.Recipe;
     const recipeCard = document.createElement("a");
-    if (recipeObj.PhotoURI){
+    if (recipeObj.PhotoURI !== "null"){
         recipeCard.innerHTML = `<img src=${recipeObj.PhotoURI} alt="Photo of ${recipe.name}">`
+    }
+    else {
+        recipeCard.style.gridTemplateColumns = "1fr";
+        recipeCard.style.paddingInline = "1rem";
+        recipeCard.style.justifyItems = "center";
     }
     recipeCard.innerHTML += `${recipe.name}`;
     recipeCard.className = "recipe-link user-recipe";

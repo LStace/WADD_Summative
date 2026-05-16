@@ -64,7 +64,7 @@ function displayRecipe(thisRecipe, thisPhoto){
     document.getElementById("recipe-prep").innerText = thisRecipe.prep;
     document.getElementById("recipe-cook").innerText = thisRecipe.cook;
 
-    if (thisPhoto !== null){
+    if (thisPhoto !== "null"){
         document.getElementById("photo-container").style.backgroundImage = `url(${thisPhoto})`;
     }
 

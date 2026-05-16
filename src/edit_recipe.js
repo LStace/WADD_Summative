@@ -1,4 +1,3 @@
-//<link href="/node_modules/quill/dist/quill.snow.css" rel="stylesheet"></link>
 import "../node_modules/quill/dist/quill.snow.css";
 
 import { getData, addData, updateData, setRecipeInSessionStorage, getRecipeFromSessionStorage, getRecipeFromURL } from "./utils.js";
@@ -92,6 +91,7 @@ async function initialiseRecipe(){
 /**
  * Loads the recipe to be edited
  * @param {Recipe} recipe - The recipe to be displayed on the form
+ * @param {string} photoURI - Data URI descibing the recipe's photo
  */
 function loadRecipe(recipe, photoURI){
     document.getElementById("recipe-name-input").value = recipe.name;
@@ -165,6 +165,8 @@ async function uploadRecipe(){
     let thisRecipe = compileRecipe();
     let thisPhoto = getPhotoDataURI();
 
+    console.log(thisPhoto);
+
     try{
         
         if (isNewRecipe){
@@ -228,6 +230,8 @@ function getPhotoDataURI(){
         dataCanvas.width = photoPreviewImage.width;
         dataCanvas.height = photoPreviewImage.height;
         let ctx = dataCanvas.getContext("2d");
+        ctx.fillStyle = "#F3E3CE";
+        ctx.fillRect(0, 0, dataCanvas.width, dataCanvas.height);
         ctx.drawImage(photoPreviewImage, 0, 0);
         return dataCanvas.toDataURL("image/jpeg");
     }
@@ -237,7 +241,7 @@ function getPhotoDataURI(){
         return storedRecipe.PhotoURI;
     }
 
-    return null;
+    return "null";
 }
 
 /**
@@ -255,8 +259,13 @@ async function addRecipe(recipe, photoURI){
         User: getCurrentUser()
     };
 
-    await addData("Recipes", newData);
-    setRecipeInSessionStorage(recipeID, recipe, photoURI, getCurrentUser());
+    try {
+        await addData("Recipes", newData);
+        setRecipeInSessionStorage(recipeID, recipe, photoURI, getCurrentUser());
+    } catch (error) {
+        console.log(error);
+    }
+    
 }
 
 /**

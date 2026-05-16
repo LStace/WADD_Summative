@@ -1,5 +1,5 @@
 import { getData, setRecipeInSessionStorage } from "./utils.js";
-import { getCurrentUser } from "./account-utils"
+import { getCurrentUser } from "./account-utils";
 
 const recipeContainer = document.getElementById("recipe-container");
 const loadingContainer = document.getElementById("loading-container");
@@ -43,6 +43,8 @@ async function displayRecipes(){
  * {
  *     RecipeID: number
  *     Recipe: Recipe CLass Instance
+ *     PhotoURI: Data URI describing an image of the recipe
+ *     User: Username of the recipe's creator
  * }
  */
 function createRecipeCard(recipeObj){

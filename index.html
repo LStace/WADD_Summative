@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Recipe Manager</title>
+      <script type="module" crossorigin src="/assets/index-BbU_04YD.js"></script>
+      <link rel="stylesheet" crossorigin href="/assets/index-XHqvC9ar.css">
+    </head>
+    <body>
+        <header>
+            <a href="/"><h1 id="website-heading">
+                R<span class="mobile-hide-text">ecipe </span>M<span class="mobile-hide-text">anager</span>
+            </h1></a>
+            <nav id="main-nav">
+                <ul>
+                    <li>
+                        <a href="/login" id="log-out-button">
+                            <i class="fa-solid fa-right-from-bracket fa-lg"></i>
+                            <span class="mobile-hide-text">Log Out</span>
+                            <div class="link-underline"></div>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/">
+                            <i class="fa-solid fa-house fa-lg"></i>
+                            <span class="mobile-hide-text">My Recipes</span>
+                            <div class="link-underline"></div>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/recipeEditor.html">
+                            <i class="fa-solid fa-circle-plus fa-lg"></i>
+                            <span class="mobile-hide-text">Create New Recipe</span>
+                            <div class="link-underline"></div>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </header>
+        <main>
+            <h1 id="user-heading"><span id="username-display"></span> Recipes</h1>
+            <div id="recipe-container" hidden style="display: none;">
+                <a href="recipeEditor.html" class="recipe-link"><div><p>Create Recipe</p></div></a>
+            </div>
+        </main>
+        <div id="loading-container" class="centred" hidden>
+            <p id="loading-text">Loading...</p>
+            <div id="loading-anim"></div>
+        </div>
+        <div id="error-container" class="centred" hidden>
+            <p>Sorry an error has occurred</p>
+        </div>
+        <footer>
+            
+        </footer>
+
+
+        <!--Font awesome scripts-->
+        <script src="src/fontawesome/fontawesome.js"></script>
+        <script src="src/fontawesome/solid.js"></script>
+    </body>
+</html>
